@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BongSao 9:16 ពេញ Pro</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #131a2a;
+      --panel-2: #1a2338;
+      --border: #28344f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-2: #3b82f6;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Khmer", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+    .app { max-width: 960px; margin: 0 auto; padding: 14px; }
+    .topbar {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    .logo-btn {
+      width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--border);
+      background: #0f172a; padding: 0; cursor: pointer; flex: 0 0 56px; overflow: hidden;
+    }
+    .title-wrap h1 { margin: 0; font-size: 18px; font-weight: 800; }
+    .title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    button, .file-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 13px;
+      font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    button.primary { background: var(--accent); color: #052e16; border-color: transparent; }
+    button.blue { background: var(--accent-2); color: #fff; border-color: transparent; }
+    button.warn { background: var(--warn); color: #1f1300; border-color: transparent; }
+    button.danger { background: var(--danger); color: #fff; border-color: transparent; }
+    input[type="text"], input[type="password"], input[type="range"], select, textarea {
+      width: 100%; background: #0d1320; color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 10px; font-family: inherit; font-size: 13px;
+    }
+    .stage-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    canvas#stage {
+      width: 100%; max-width: 340px; aspect-ratio: 9 / 16;
+      background: #000; border-radius: 16px; border: 2px solid var(--border);
+      touch-action: none;
+    }
+    .progress-bar {
+      width: 100%; height: 14px; background: #0d1320; border: 1px solid var(--border);
+      border-radius: 999px; overflow: hidden; margin: 8px 0;
+    }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #3b82f6); transition: width .25s; }
+    .chunks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chunk {
+      padding: 6px 10px; border-radius: 999px; font-size: 12px;
+      background: #0d1320; border: 1px solid var(--border); cursor: pointer;
+    }
+    .chunk.active { background: var(--accent-2); color: #fff; border-color: transparent; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-row button.active { outline: 2px solid var(--accent); }
+    .key-row { display: grid; grid-template-columns: 56px 1fr 68px; gap: 6px; align-items: center; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <button class="logo-btn" id="logoBtn" title="ទាញយក Logo PNG 512x512">
+      <svg id="brandSvg" viewBox="0 0 512 512" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#22c55e"/>
+            <stop offset="100%" stop-color="#2563eb"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="112" fill="#0b0f19"/>
+        <rect x="34" y="34" width="444" height="444" rx="92" fill="url(#g1)" opacity="0.18" stroke="url(#g1)" stroke-width="10"/>
+        <polygon points="210,152 356,256 210,360" fill="url(#g1)"/>
+        <text x="256" y="438" text-anchor="middle" fill="#f8fafc" font-size="64" font-weight="800" font-family="sans-serif">9:16 PRO</text>
+      </svg>
+    </button>
+    <div class="title-wrap">
+      <h1>BongSao 9:16 ពេញ Pro</h1>
+      <p>ព្រិលអូតូតាមតួអក្សរចិន អង់គ្លេស ថៃ វៀតណាម • អក្សរខ្មែរជំនួយ • ចំណងជើងជ្រុងលើ</p>
+    </div>
+    <button id="dlLogoBtn" style="margin-left:auto;">Logo 512</button>
+  </div>
+
+  <div class="card">
+    <h2>📂 កាត់វីដេអូដើមជាកង់ៗ & ជ្រើសរើសវីដេអូ (9:16 ពេញ)</h2>
+    <div class="grid-3">
+      <label class="file-btn primary">
+        🎬 ជ្រើសរើសវីដេអូចូល
+        <input type="file" id="videoInput" accept="video/*" hidden />
+      </label>
+      <label class="file-btn">
+        📥 ដាក់ .SRT
+        <input type="file" id="srtInput" accept=".srt,.txt" hidden />
+      </label>
+      <select id="chunkSizeSec">
+        <option value="30">កាត់ជាកង់ 30s</option>
+        <option value="60" selected>កាត់ជាកង់ 60s</option>
+        <option value="180">កាត់ជាកង់ 3 នាទី</option>
+        <option value="300">កាត់ជាកង់ 5 នាទី</option>
+      </select>
+    </div>
+    <div id="chunkList" class="chunks"></div>
+  </div>
+
+  <div class="card">
+    <h2>⏱️ វីដេអូវែង (១ ម៉ោង+) បកប្រែមិនដាច់</h2>
+    <div class="grid-2">
+      <div>
+        <div class="muted" id="longStats">0% • 00:00:00 / 00:00:00 • Wake Lock: បិទ</div>
+        <div class="progress-bar"><div class="progress-fill" id="longProgress"></div></div>
+      </div>
+      <div class="grid-3">
+        <button class="primary" id="startLongBtn">▶️ ចាប់ផ្តើម</button>
+        <button class="warn" id="pauseLongBtn">⏸️ ផ្អាក</button>
+        <button class="danger" id="stopLongBtn">⏹️ បញ្ឈប់</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📱 ផ្ទៃ 9:16 ពេញ (អូសឡើងចុះលើវីដេអូដើម្បីតម្រង់កម្ពស់ព្រិល)</h2>
+    <div class="stage-wrap">
+      <canvas id="stage" width="540" height="960"></canvas>
+      <div class="pill-row">
+        <button id="playBtn" class="primary">▶️ ចាក់</button>
+        <button id="backBtn">⏪ -1s</button>
+        <button id="fwdBtn">⏩ +1s</button>
+        <span class="muted" id="timeLabel">00:00 / 00:00</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📌 ចំណងជើងរឿង (ជ្រុងខាងលើស្វ័យប្រវត្តិ) & អក្សរខ្មែរ</h2>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <input type="text" id="titleInput" value="រឿងខ្លីបកប្រែភាសាខ្មែរ" placeholder="ចំណងជើងរឿង..." />
+      <div class="pill-row">
+        <button data-pos="left" class="posBtn active">📍 ឆ្វេង</button>
+        <button data-pos="center" class="posBtn">📍 កណ្តាល</button>
+        <button data-pos="right" class="posBtn">📍 ស្តាំ</button>
+      </div>
+    </div>
+    <textarea id="srtText" rows="4" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;សួស្តី! នេះជាអក្សរខ្មែរជំនួយ"></textarea>
+    <div class="pill-row" style="margin-top:8px;">
+      <button class="blue" id="autoSubBtn">✨ បកប្រែសំឡេងខ្មែរនិងអក្សរខ្មែរស្វ័យប្រវត្តិ</button>
+      <button id="copyTitleBtn">📋 ចម្លងចំណងជើង</button>
+      <button class="primary" id="exportBtn">📥 ទាញយកវីដេអូបកប្រែ (WebM)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔍 កំណត់ព្រិលអូតូតាមតួអក្សរចិន អង់គ្លេស ថៃ វៀតណាម</h2>
+    <div class="grid-2">
+      <div>
+        <label class="muted">របៀបបិទបាំង</label>
+        <select id="blurMode">
+          <option value="char" selected>ព្រិលអូតូតាមប្រវែងតួអក្សរ</option>
+          <option value="fixed">ព្រិលប្រអប់ទំហំថេរ (Fixed Blur)</option>
+          <option value="solid">ពណ៌រាបបិទបាំង (Solid Box)</option>
+        </select>
+      </div>
+      <div>
+        <label class="muted">កម្ពស់ជួរអក្សរ (Y): <span id="yVal">70%</span></label>
+        <input type="range" id="ySlider" min="15" max="90" value="70" />
+      </div>
+      <div>
+        <label class="muted">ដែនទទឹងអតិបរមា: <span id="wVal">86%</span></label>
+        <input type="range" id="wSlider" min="30" max="96" value="86" />
+      </div>
+      <div>
+        <label class="muted">កម្ពស់តួអក្សរ: <span id="hVal">10%</span></label>
+        <input type="range" id="hSlider" min="5" max="22" value="10" />
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔑 Gemini API Keys (ប្តូរស្វ័យប្រវត្តិពេលអស់កូតា)</h2>
+    <div id="keysWrap"></div>
+  </div>
+</div>
+
+<video id="srcVideo" crossorigin="anonymous" playsinline style="display:none;"></video>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+
+  function downloadLogoPng() {
+    const svg = document.getElementById('brandSvg');
+    const data = new XMLSerializer().serializeToString(svg);
+    const img = new Image();
+    const blob = new Blob([data], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      c.getContext('2d').drawImage(img, 0, 0, 512, 512);
+      const a = document.createElement('a');
+      a.download = 'logo-512.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  }
+  document.getElementById('logoBtn').onclick = downloadLogoPng;
+  document.getElementById('dlLogoBtn').onclick = downloadLogoPng;
+
+  const keysWrap = document.getElementById('keysWrap');
+  const savedKeys = JSON.parse(localStorage.getItem('bongsao_keys') || '[]');
+  for (let i = 0; i < 5; i++) {
+    const row = document.createElement('div');
+    row.className = 'key-row';
+    const item = savedKeys[i] || { key: '', on: true };
+    row.innerHTML = `
+      <span class="muted">Key ${i + 1}</span>
+      <input type="password" value="${item.key || ''}" placeholder="AIza..." />
+      <button type="button" class="${item.on ? 'primary' : ''}">${item.on ? 'ON' : 'OFF'}</button>
+    `;
+    const inp = row.querySelector('input');
+    const btn = row.querySelector('button');
+    const save = () => {
+      const arr = [...keysWrap.querySelectorAll('.key-row')].map(r => ({
+        key: r.querySelector('input').value.trim(),
+        on: r.querySelector('button').textContent === 'ON'
+      }));
+      localStorage.setItem('bongsao_keys', JSON.stringify(arr));
+    };
+    inp.oninput = save;
+    btn.onclick = () => {
+      const next = btn.textContent === 'ON' ? 'OFF' : 'ON';
+      btn.textContent = next;
+      btn.className = next === 'ON' ? 'primary' : '';
+      save();
+    };
+    keysWrap.appendChild(row);
+  }
+
+  const srcVideo = document.getElementById('srcVideo');
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const chunkList = document.getElementById('chunkList');
+  let durationSec = 0;
+  let activeChunkStart = 0;
+  let titlePos = 'left';
+
+  document.getElementById('videoInput').onchange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    srcVideo.src = URL.createObjectURL(file);
+    srcVideo.onloadedmetadata = () => {
+      durationSec = srcVideo.duration || 0;
+      buildChunks();
+    };
+  };
+
+  function buildChunks() {
+    chunkList.innerHTML = '';
+    const size = Number(document.getElementById('chunkSizeSec').value || 60);
+    const total = Math.max(1, Math.ceil(durationSec / size));
+    for (let i = 0; i < total; i++) {
+      const start = i * size;
+      const b = document.createElement('div');
+      b.className = 'chunk' + (i === 0 ? ' active' : '');
+      b.textContent = `កង់ ${i + 1} (${Math.floor(start / 60)}m)`;
+      b.onclick = () => {
+        activeChunkStart = start;
+        srcVideo.currentTime = start;
+        chunkList.querySelectorAll('.chunk').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      };
+      chunkList.appendChild(b);
+    }
+  }
+  document.getElementById('chunkSizeSec').onchange = buildChunks;
+
+  const ySlider = document.getElementById('ySlider');
+  const wSlider = document.getElementById('wSlider');
+  const hSlider = document.getElementById('hSlider');
+  const syncLabels = () => {
+    document.getElementById('yVal').textContent = ySlider.value + '%';
+    document.getElementById('wVal').textContent = wSlider.value + '%';
+    document.getElementById('hVal').textContent = hSlider.value + '%';
+  };
+  [ySlider, wSlider, hSlider].forEach(s => s.oninput = syncLabels);
+
+  let dragging = false;
+  const updateYFromPointer = (clientY) => {
+    const r = canvas.getBoundingClientRect();
+    const pct = Math.max(15, Math.min(90, Math.round(((clientY - r.top) / r.height) * 100)));
+    ySlider.value = pct;
+    syncLabels();
+  };
+  canvas.onpointerdown = (e) => { dragging = true; updateYFromPointer(e.clientY); };
+  window.onpointermove = (e) => { if (dragging) updateYFromPointer(e.clientY); };
+  window.onpointerup = () => { dragging = false; };
+
+  document.querySelectorAll('.posBtn').forEach(btn => {
+    btn.onclick = () => {
+      titlePos = btn.dataset.pos;
+      document.querySelectorAll('.posBtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    };
+  });
+
+  document.getElementById('srtInput').onchange = async (e) => {
+    const f = e.target.files?.[0];
+    if (f) document.getElementById('srtText').value = await f.text();
+  };
+  function parseSrt(text) {
+    const toSec = (t) => {
+      const m = t.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
+      return m ? (+m[1] * 3600 + +m[2] * 60 + +m[3] + +m[4] / 1000) : 0;
+    };
+    return text.split(/\n\s*\n/).map(block => {
+      const lines = block.trim().split('\n');
+      const m = (lines[1] || '').match(/(.+?)-->\s*(.+)/);
+      if (!m) return null;
+      return { start: toSec(m[1]), end: toSec(m[2]), text: lines.slice(2).join('\n') };
+    }).filter(Boolean);
+  }
+
+  function fmt(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    return (h ? String(h).padStart(2, '0') + ':' : '') + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  function render() {
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    if (srcVideo.readyState >= 2) {
+      const vw = srcVideo.videoWidth || 9, vh = srcVideo.videoHeight || 16;
+      const scale = Math.max(canvas.width / vw, canvas.height / vh);
+      const dw = vw * scale, dh = vh * scale;
+      ctx.drawImage(srcVideo, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+    }
+
+    const title = document.getElementById('titleInput').value.trim();
+    if (title) {
+      ctx.font = '700 24px "Noto Sans Khmer", sans-serif';
+      const pad = 16;
+      const tw = Math.min(canvas.width - 32, ctx.measureText(title).width + 24);
+      let tx = pad;
+      if (titlePos === 'center') tx = (canvas.width - tw) / 2;
+      if (titlePos === 'right') tx = canvas.width - tw - pad;
+      ctx.fillStyle = 'rgba(11,15,25,0.78)';
+      ctx.fillRect(tx, 20, tw, 44);
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'left';
+      ctx.fillText(title, tx + 12, 50);
+    }
+
+    const cues = parseSrt(document.getElementById('srtText').value);
+    const cur = srcVideo.currentTime || 0;
+    const cue = cues.find(c => cur >= c.start && cur <= c.end);
+    const yPct = Number(ySlider.value) / 100;
+    const maxW = canvas.width * (Number(wSlider.value) / 100);
+    const boxH = canvas.height * (Number(hSlider.value) / 100);
+    const boxY = canvas.height * yPct - boxH / 2;
+
+    if (cue) {
+      const mode = document.getElementById('blurMode').value;
+      const charRatio = Math.min(1, Math.max(0.35, cue.text.length / 26));
+      const boxW = mode === 'char' ? maxW * charRatio : maxW;
+      const boxX = (canvas.width - boxW) / 2;
+
+      if (mode === 'solid') {
+        ctx.fillStyle = '#0b0f19';
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+      } else {
+        ctx.save();
+        ctx.filter = mode === 'fixed' ? 'blur(18px)' : 'blur(24px)';
+        ctx.fillStyle = 'rgba(11,15,25,0.72)';
+        ctx.fillRect(boxX, boxY, boxW, boxH);
+        ctx.restore();
+      }
+
+      ctx.font = '700 26px "Noto Sans Khmer", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fde047';
+      ctx.fillText(cue.text, canvas.width / 2, boxY + boxH * 0.65);
+    }
+
+    document.getElementById('timeLabel').textContent = `${fmt(cur)} / ${fmt(durationSec)}`;
+    requestAnimationFrame(render);
+  }
+  render();
+
+  document.getElementById('playBtn').onclick = () => srcVideo.paused ? srcVideo.play() : srcVideo.pause();
+  document.getElementById('backBtn').onclick = () => { srcVideo.currentTime = Math.max(0, srcVideo.currentTime - 1); };
+  document.getElementById('fwdBtn').onclick = () => { srcVideo.currentTime = Math.min(durationSec, srcVideo.currentTime + 1); };
+  document.getElementById('copyTitleBtn').onclick = () => navigator.clipboard?.writeText(document.getElementById('titleInput').value);
+
+  document.getElementById('autoSubBtn').onclick = () => {
+    if (!document.getElementById('srtText').value.trim()) {
+      document.getElementById('srtText').value =
+        '1\n00:00:00,000 --> 00:00:05,000\nអក្សរខ្មែរជំនួយស្វ័យប្រវត្តិ (ត្រៀមភ្ជាប់ Gemini API)';
+    }
+  };
+
+  let wakeLock = null, longTimer = null, longDoneSec = 0, longTotalSec = 3600, longPaused = false;
+  const longStats = document.getElementById('longStats');
+  const longProgress = document.getElementById('longProgress');
+
+  async function setWakeLock(enable) {
+    try {
+      if (enable && 'wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+      if (!enable && wakeLock) { await wakeLock.release(); wakeLock = null; }
+    } catch (_) {}
+  }
+  function updateLongUi() {
+    const total = Math.max(longTotalSec, Math.ceil(durationSec || 3600));
+    const pct = Math.min(100, ((longDoneSec / total) * 100)).toFixed(1);
+    longProgress.style.width = pct + '%';
+    longStats.textContent = `${pct}% • ${fmt(longDoneSec)} / ${fmt(total)} • Wake Lock: ${wakeLock ? 'បើក' : 'បិទ'}`;
+    localStorage.setItem('bongsao_long_done', String(longDoneSec));
+  }
+  document.getElementById('startLongBtn').onclick = async () => {
+    longPaused = false;
+    await setWakeLock(true);
+    clearInterval(longTimer);
+    longTimer = setInterval(() => {
+      if (longPaused) return;
+      const step = Number(document.getElementById('chunkSizeSec').value || 60);
+      longDoneSec = Math.min(Math.max(longTotalSec, Math.ceil(durationSec || 3600)), longDoneSec + step);
+      updateLongUi();
+    }, 1000);
+    updateLongUi();
+  };
+  document.getElementById('pauseLongBtn').onclick = () => {
+    longPaused = !longPaused;
+    document.getElementById('pauseLongBtn').textContent = longPaused ? '▶️ បន្ត' : '⏸️ ផ្អាក';
+  };
+    document.getElementById('stopLongBtn').onclick = async () => {
+    clearInterval(longTimer);
+    longPaused = false;
+    document.getElementById('pauseLongBtn').textContent = '⏸️ ផ្អាក';
+    await setWakeLock(false);
+    updateLongUi();
+  };
+  longDoneSec = Number(localStorage.getItem('bongsao_long_done') || 0);
+  updateLongUi();
+
+  document.getElementById('exportBtn').onclick = () => {
+    const stream = canvas.captureStream(30);
+    const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
+    const chunks = [];
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+      a.download = 'bongsao-916-pro.webm';
+      a.click();
+    };
+    rec.start();
+    srcVideo.currentTime = activeChunkStart;
+    srcVideo.play();
+    setTimeout(() => { srcVideo.pause(); rec.stop(); }, 5000);
+  };
+</script>
+</body>
+</html>
