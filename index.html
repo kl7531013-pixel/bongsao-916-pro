@@ -91,7 +91,6 @@ audio{width:100%;margin-top:6px;height:36px}
       <div><label>ប្រវែងវីដេអូ</label><div class="status" id="vidInfo">មិនទាន់មានវីដេអូ</div></div>
     </div>
   </div>
-
   <!-- 2. VOICE & COVER -->
   <div class="card">
     <h2>② ភាសាបកប្រែ, សំឡេង AI &amp; Cover មនុស្សពិត</h2>
@@ -195,7 +194,6 @@ audio{width:100%;margin-top:6px;height:36px}
       <button type="button" class="sec sm" id="dlSrtBtn">⬇ ទាញយក .SRT</button>
     </div>
   </div>
-
   <!-- 5. BLUR -->
   <div class="card">
     <h2>⑤ កំណត់ Blur បិទអក្សរដើម (អូស &amp; បង្រួមបង្រីកដោយដៃ)</h2>
@@ -389,7 +387,6 @@ $("testTtsBtn").onclick = () => {
   speechSynthesis.cancel();
   speechSynthesis.speak(msg);
 };
-
 /* ========== 3. TITLE, LOGO & SRT ========== */
 $("videoTitle").addEventListener("input", e => $("titleText").textContent = e.target.value || "ចំណងជើងរឿង");
 $("logoFile").addEventListener("change", e => {
@@ -440,7 +437,7 @@ $("dlSrtBtn").onclick = () => {
   const blob = new Blob([$("srtText").value || ""], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-    a.download = "bongsaopro_khmer.srt";
+  a.download = "bongsaopro_khmer.srt";
   a.click();
 };
 
@@ -616,7 +613,7 @@ $("startBtn").onclick = async () => {
 
       const fd = new FormData();
       fd.append("video", selectedFile);
-      if (coverBlob) fd.append("
+      if (coverBlob) fd.append("coverAudio", coverBlob, "cover.webm");
       fd.append("srcLang", $("srcLang").value);
       fd.append("dstLang", $("dstLang").value);
       fd.append("voice", $("voiceName").value);
