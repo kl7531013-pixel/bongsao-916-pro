@@ -3,36 +3,21 @@
 <html lang="km">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0f19">
-<title>Kung Sao 9:16 Pro</title>
+<title>BongSao 9:16 ពេញ Pro</title>
 <style>
-:root{
- --bg:#0b0f19;--panel:#151e2e;--border:#2b3a52;
- --text:#f1f5f9;--muted:#9caec4;
- --green:#22c55e;--blue:#2563eb;--red:#ef4444;
-}
+:root{--bg:#0b0f19;--panel:#151e2e;--border:#2b3a52;--text:#f1f5f9;--muted:#9caec4;--green:#22c55e;--blue:#2563eb;--red:#ef4444}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,"Noto Sans Khmer",sans-serif;
- line-height:1.6;padding-bottom:40px
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Khmer",sans-serif;line-height:1.6;padding-bottom:30px}
 .app{max-width:850px;margin:auto;padding:12px}
-header,.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:15px;margin-bottom:13px
-}
+header,.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:15px;margin-bottom:13px}
 header{text-align:center}
 header h2{color:var(--green);margin:0}
 header p,.muted{font-size:12px;color:var(--muted)}
 h3{font-size:16px;margin:0 0 12px;color:#67e8c0}
 label{display:block;font-size:13px;margin:10px 0 5px}
-input,select,textarea,button{
- width:100%;padding:11px;border-radius:9px;
- border:1px solid var(--border);background:#0d1523;
- color:white;font:inherit;font-size:14px
-}
+input,select,textarea,button{width:100%;padding:11px;border-radius:9px;border:1px solid var(--border);background:#0d1523;color:white;font:inherit;font-size:14px}
 input[type=file]{background:#202c40}
 input[type=range]{padding:0}
 button{background:#263b55;font-weight:bold;cursor:pointer}
@@ -43,44 +28,26 @@ button:disabled{opacity:.5}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row{display:flex;gap:8px;align-items:center}
 .row>*{flex:1}
-#previewBox{
- position:relative;width:min(100%,340px);
- aspect-ratio:9/16;background:#000;margin:12px auto;
- border:2px solid #334155;border-radius:13px;overflow:hidden
-}
+#previewBox{position:relative;width:min(100%,340px);aspect-ratio:9/16;background:#000;margin:12px auto;border:2px solid #334155;border-radius:13px;overflow:hidden}
 #videoPreview{width:100%;height:100%;object-fit:contain}
-#titlePreview{
- position:absolute;top:3%;left:3%;right:3%;
- text-align:center;font-weight:bold;color:white;
- text-shadow:2px 2px 5px black;pointer-events:none
-}
-#blurPreview{
- position:absolute;top:70%;left:7%;width:86%;height:10%;
- background:#ffffff55;border:1px dashed white;
- pointer-events:none
-}
-.status{
- background:#0d1523;padding:12px;border-radius:9px;
- font-size:13px;overflow-wrap:anywhere
-}
+#titlePreview{position:absolute;top:3%;left:3%;right:3%;font-weight:bold;color:white;text-shadow:2px 2px 5px black;pointer-events:none}
+#blurPreview{position:absolute;top:70%;left:7%;width:86%;height:10%;background:#ffffff55;border:1px dashed white;pointer-events:none}
+.status{background:#0d1523;padding:12px;border-radius:9px;font-size:13px;overflow-wrap:anywhere}
 progress{width:100%;height:18px}
 .chunks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chunk{width:auto;padding:7px 11px;font-size:12px}
 .chunk.active{background:var(--blue)}
 .hidden{display:none}
 a{color:#67e8c0}
-@media(max-width:520px){
- .grid{grid-template-columns:1fr}
- .app{padding:8px}
-}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.app{padding:8px}}
 </style>
 </head>
 <body>
 <div class="app">
 
 <header>
-<h2>🎬 KUNG SAO 9:16 PRO</h2>
-<p>Khmer AI Video Dubbing • Blur • Subtitle • MP4</p>
+<h2>🎬 BONGSAO 9:16 ពេញ PRO</h2>
+<p>Khmer AI Video Dubbing • Auto Blur • Subtitle • MP4</p>
 </header>
 
 <section class="card">
@@ -101,9 +68,9 @@ a{color:#67e8c0}
 
 <section class="card">
 <h3>② ភាសាបកប្រែ</h3>
-<label>ភាសាវីដេអូដើម</label>
+<label>ភាសាដើម</label>
 <select id="sourceLanguage">
-<option value="Auto">រកភាសាដោយស្វ័យប្រវត្តិ</option>
+<option value="Auto">ស្វ័យប្រវត្តិ</option>
 <option value="Chinese">ចិន</option>
 <option value="English">អង់គ្លេស</option>
 <option value="Thai">ថៃ</option>
@@ -126,16 +93,16 @@ a{color:#67e8c0}
 </section>
 
 <section class="card">
-<h3>③ កំណត់ការកាត់វីដេអូ</h3>
+<h3>③ កាត់វីដេអូជាកង់</h3>
 <label>រយៈពេលក្នុងមួយកង់</label>
 <select id="chunkSize">
 <option value="30">30 វិនាទី</option>
-<option value="60">60 វិនាទី</option>
+<option value="60" selected>60 វិនាទី</option>
 <option value="180">3 នាទី</option>
 <option value="300">5 នាទី</option>
 </select>
 <div id="chunkList" class="chunks"></div>
-<p class="muted">ការបែងចែកនេះបង្កើតបញ្ជីកង់សម្រាប់ផ្ញើទៅ Server។</p>
+<p class="muted">ការកាត់កង់ត្រូវបានគ្រប់គ្រងដោយ Backend នៅពេលបកប្រែ។</p>
 </section>
 
 <section class="card">
@@ -148,11 +115,10 @@ a{color:#67e8c0}
 <option value="center">កណ្ដាល</option>
 <option value="right">ស្ដាំ</option>
 </select>
-<label>ដាក់ឯកសារ SRT (បើមាន)</label>
+<label>ដាក់ SRT</label>
 <input type="file" id="srtFile" accept=".srt,.txt">
-<label>ឬដាក់អក្សរ SRT ដោយផ្ទាល់</label>
-<textarea id="srtText" rows="5"
-placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;អក្សរខ្មែរ"></textarea>
+<label>ឬបញ្ចូល SRT</label>
+<textarea id="srtText" rows="5" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;អក្សរខ្មែរ"></textarea>
 </section>
 
 <section class="card">
@@ -169,186 +135,140 @@ placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;អក្សរខ្មែ
 <input type="range" id="blurW" min="10" max="100" value="86">
 <label>កម្ពស់: <span id="hLabel">10%</span></label>
 <input type="range" id="blurH" min="2" max="30" value="10">
-<p class="muted">តម្លៃទាំងនេះជាការកំណត់ផ្ញើទៅ AI Backend មិនមែនជា OCR ដោយផ្ទាល់នៅក្នុង HTML ទេ។</p>
+<p class="muted">ការស្គាល់អក្សរ OCR និង Blur ស្វ័យប្រវត្តិត្រូវការ AI Backend។</p>
 </section>
+
+<section class="card">
+<h3>⑥ ភ្ជាប់ AI Backend</h3>
+<label>Render Backend URL</label>
+<input id="backendUrl" value="https://kung-sao-9-16-pro-1.onrender.com">
+<button id="checkServer">ពិនិត្យ Server</button>
+<div id="serverStatus" class="status">មិនទាន់ពិនិត្យ Server</div>
+</section>
+
+<section class="card">
+<h3>⑦ បកប្រែវីដេអូជាសំឡេងខ្មែរ</h3>
+<div id="status" class="status">សូមជ្រើសរើសវីដេអូជាមុន។</div>
+<progress id="progress" value="0" max="100"></progress>
+<p id="progressText" class="muted">0%</p>
+<div class="grid">
+<button class="primary" id="startBtn">▶ ចាប់ផ្ដើមបកប្រែ</button>
+<button id="pauseBtn">⏸ ផ្អាកការពិនិត្យ</button>
 </div>
-</body>
-</html>
+<button id="stopBtn" class="danger">⏹ បញ្ឈប់ការពិនិត្យ</button>
+</section>
+
+<section class="card hidden" id="result">
+<h3>⑧ វីដេអូខ្មែររួចរាល់</h3>
+<video id="resultVideo" controls playsinline style="width:100%;border-radius:10px"></video>
+<a id="downloadLink" download="BongSao-Khmer.mp4">
+<button class="primary">📥 ទាញយកវីដេអូ</button>
+</a>
+</section>
+
+</div>
 
 <script>
 "use strict";
-
 const $ = id => document.getElementById(id);
 
-let videoFile = null;
-let videoURL = null;
-let jobTimer = null;
-let jobId = null;
-
-const video = $("videoPreview");
+let videoFile=null,videoURL=null,jobTimer=null,jobId=null;
+let paused=false;
+const video=$("videoPreview");
 
 function status(message){
- $("status").textContent = message;
+ $("status").textContent=message;
 }
 
-$("videoFile").addEventListener("change", e=>{
- const file = e.target.files[0];
- if(!file) return;
+function backend(){
+ return $("backendUrl").value.trim().replace(/\/+$/,"");
+}
 
- if(videoURL) URL.revokeObjectURL(videoURL);
+async function apiJSON(response){
+ const raw=await response.text();
+ let data;
+ try{
+  data=raw?JSON.parse(raw):{};
+ }catch(e){
+  throw Error("Backend ផ្ញើ HTML ជំនួស JSON (HTTP "+response.status+")។ សូមពិនិត្យ API Route។");
+ }
+ if(!response.ok) throw Error(data.error||data.message||"HTTP "+response.status);
+ return data;
+}
 
- videoFile = file;
- videoURL = URL.createObjectURL(file);
- video.src = videoURL;
-
- $("videoInfo").textContent =
-  file.name+" • "+(file.size/1048576).toFixed(1)+" MB";
-
- video.onloadedmetadata = ()=>{
+$("videoFile").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ videoFile=file;
+ videoURL=URL.createObjectURL(file);
+ video.src=videoURL;
+ $("videoInfo").textContent=file.name+" • "+(file.size/1048576).toFixed(1)+" MB";
+ video.onloadedmetadata=()=>{
   updateChunks();
   status("បានផ្ទុកវីដេអូរួចរាល់");
  };
 });
 
-$("playBtn").onclick = ()=>{
- if(video.paused) video.play();
+$("playBtn").onclick=()=>{
+ if(video.paused)video.play();
  else video.pause();
 };
-
-$("backBtn").onclick = ()=>{
- video.currentTime = Math.max(0,video.currentTime-1);
-};
-
-$("forwardBtn").onclick = ()=>{
- video.currentTime = Math.min(
-  video.duration || 0,video.currentTime+1
- );
-};
+$("backBtn").onclick=()=>video.currentTime=Math.max(0,video.currentTime-1);
+$("forwardBtn").onclick=()=>video.currentTime=Math.min(video.duration||0,video.currentTime+1);
 
 function updateChunks(){
- if(!Number.isFinite(video.duration)) return;
-
- const size = Number($("chunkSize").value);
- const total = Math.ceil(video.duration/size);
- const list = $("chunkList");
- list.innerHTML = "";
-
+ if(!Number.isFinite(video.duration))return;
+ const size=Number($("chunkSize").value);
+ const total=Math.ceil(video.duration/size);
+ const list=$("chunkList");
+ list.innerHTML="";
  for(let i=0;i<total;i++){
   const start=i*size;
-  const end=Math.min(start+size,video.duration);
   const b=document.createElement("button");
   b.className="chunk";
   b.textContent="កង់ "+(i+1);
   b.onclick=()=>{
    video.currentTime=start;
-   list.querySelectorAll("button").forEach(x=>
-    x.classList.remove("active")
-   );
+   list.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
    b.classList.add("active");
   };
   list.appendChild(b);
  }
 }
-
 $("chunkSize").onchange=updateChunks;
 
 $("videoTitle").oninput=()=>{
  $("titlePreview").textContent=$("videoTitle").value;
 };
-
 $("titlePosition").onchange=()=>{
- const p=$("titlePosition").value;
- $("titlePreview").style.textAlign=p;
+ $("titlePreview").style.textAlign=$("titlePosition").value;
 };
 
 function updateBlur(){
- const y=$("blurY").value;
- const w=$("blurW").value;
- const h=$("blurH").value;
-
+ const y=$("blurY").value,w=$("blurW").value,h=$("blurH").value;
  $("yLabel").textContent=y+"%";
  $("wLabel").textContent=w+"%";
  $("hLabel").textContent=h+"%";
-
  $("blurPreview").style.top=y+"%";
  $("blurPreview").style.width=w+"%";
  $("blurPreview").style.height=h+"%";
  $("blurPreview").style.left=((100-w)/2)+"%";
 }
-
-["blurY","blurW","blurH"].forEach(id=>{
- $(id).addEventListener("input",updateBlur);
-});
+["blurY","blurW","blurH"].forEach(id=>$(id).addEventListener("input",updateBlur));
 
 $("srtFile").onchange=async e=>{
- const file=e.target.files[0];
- if(file) $("srtText").value=await file.text();
+ const f=e.target.files[0];
+ if(f)$("srtText").value=await f.text();
 };
-
-updateBlur();
-</script>
-
-<section class="card">
-<h3>⑥ ភ្ជាប់ AI Backend</h3>
-<label>Render Backend URL</label>
-<input id="backendUrl"
- value="https://YOUR-BACKEND.onrender.com"
- placeholder="https://your-server.onrender.com">
-
-<button id="checkServer">ពិនិត្យ Server</button>
-<div id="serverStatus" class="status">
-មិនទាន់ភ្ជាប់ Server
-</div>
-</section>
-
-<section class="card">
-<h3>⑦ បកប្រែវីដេអូជាសំឡេងខ្មែរ</h3>
-<div id="status" class="status">
-សូមជ្រើសរើសវីដេអូជាមុន។
-</div>
-
-<progress id="progress" value="0" max="100"></progress>
-<p id="progressText" class="muted">0%</p>
-
-<div class="grid">
-<button class="primary" id="startBtn">
-▶ ចាប់ផ្ដើមបកប្រែ
-</button>
-<button id="pauseBtn">⏸ ផ្អាកការពិនិត្យ</button>
-</div>
-
-<button id="stopBtn" class="danger">
-⏹ បញ្ឈប់ការពិនិត្យ
-</button>
-</section>
-
-<section class="card hidden" id="result">
-<h3>⑧ វីដេអូខ្មែររួចរាល់</h3>
-<video id="resultVideo" controls playsinline
- style="width:100%;border-radius:10px"></video>
-<a id="downloadLink" download="Kung-Sao-Khmer.mp4">
-<button class="primary">📥 ទាញយក MP4</button>
-</a>
-</section>
-
-<script>
-function backend(){
- return $("backendUrl").value.trim().replace(/\/+$/,"");
-}
 
 $("checkServer").onclick=async()=>{
  const url=backend();
- if(!url || url.includes("YOUR-BACKEND")){
-  $("serverStatus").textContent="សូមដាក់ URL Server ពិតប្រាកដ";
-  return;
- }
  $("serverStatus").textContent="កំពុងពិនិត្យ...";
  try{
   const r=await fetch(url+"/api/health");
-  if(!r.ok) throw Error("HTTP "+r.status);
-  const d=await r.json();
-  $("serverStatus").textContent=
-   "Server ឆ្លើយតប៖ "+JSON.stringify(d);
+  const d=await apiJSON(r);
+  $("serverStatus").textContent="Server ឆ្លើយតប៖ "+JSON.stringify(d);
  }catch(e){
   $("serverStatus").textContent="ភ្ជាប់មិនបាន៖ "+e.message;
  }
@@ -357,22 +277,17 @@ $("checkServer").onclick=async()=>{
 function setProgress(value,message){
  const n=Math.max(0,Math.min(100,Number(value)||0));
  $("progress").value=n;
- $("progressText").textContent=n+"%";
- if(message) status(message);
+ $("progressText").textContent=n.toFixed(1)+"%";
+ if(message)status(message);
 }
 
 async function startDub(){
- if(!videoFile){
-  alert("សូមជ្រើសរើសវីដេអូ!");
-  return;
- }
+ if(!videoFile){alert("សូមជ្រើសរើសវីដេអូ!");return;}
+ if(!backend()){alert("សូមបញ្ចូល Backend URL!");return;}
 
- const base=backend();
- if(!base || base.includes("YOUR-BACKEND")){
-  alert("សូមបញ្ចូល Render Backend URL!");
-  return;
- }
-
+ clearTimeout(jobTimer);
+ jobId=null;
+ paused=false;
  $("startBtn").disabled=true;
  $("result").classList.add("hidden");
  setProgress(0,"កំពុងផ្ញើវីដេអូទៅ Server...");
@@ -391,24 +306,19 @@ async function startDub(){
  form.append("blurWidth",$("blurW").value);
  form.append("blurHeight",$("blurH").value);
  form.append("srtText",$("srtText").value);
-
  const srt=$("srtFile").files[0];
- if(srt) form.append("srt",srt);
+ if(srt)form.append("srt",srt);
 
  try{
-  const r=await fetch(base+"/api/dub",{
+  const r=await fetch(backend()+"/api/video/jobs",{
    method:"POST",
    body:form
   });
-
-  const data=await r.json();
-  if(!r.ok) throw Error(data.message||"Upload failed");
-  if(!data.jobId) throw Error("Server មិនបានផ្ញើ jobId");
-
-  jobId=data.jobId;
-  status("បានផ្ញើវីដេអូរួច។ កំពុងបកប្រែ...");
+  const data=await apiJSON(r);
+  jobId=data.jobId||data.id;
+  if(!jobId)throw Error("Backend មិនបានផ្ញើ Job ID");
+  status("បានផ្ញើវីដេអូ។ កំពុងបកប្រែ...");
   pollJob();
-
  }catch(e){
   status("មានបញ្ហា៖ "+e.message);
   $("startBtn").disabled=false;
@@ -419,56 +329,46 @@ $("startBtn").onclick=startDub;
 
 async function pollJob(){
  clearTimeout(jobTimer);
- if(!jobId) return;
-
+ if(!jobId||paused)return;
  try{
-  const r=await fetch(
-   backend()+"/api/dub/"+encodeURIComponent(jobId)
-  );
-  const d=await r.json();
-
-  if(!r.ok) throw Error(d.message||"Job error");
-
-  setProgress(d.progress,d.message||"កំពុងដំណើរការ...");
-
+  const r=await fetch(backend()+"/api/video/jobs/"+encodeURIComponent(jobId));
+  const d=await apiJSON(r);
+  setProgress(d.progress,d.message||d.status||"កំពុងដំណើរការ...");
   if(d.status==="completed"){
-   if(!d.outputUrl) throw Error("មិនមាន MP4 URL");
-   const output=new URL(d.outputUrl,backend()).href;
-
-   $("resultVideo").src=output;
-   $("downloadLink").href=output;
+   const output=d.downloadUrl||d.outputUrl;
+   if(!output)throw Error("Backend មិនបានផ្ញើ Download URL");
+   const url=new URL(output,backend()).href;
+   $("resultVideo").src=url;
+   $("downloadLink").href=url;
    $("result").classList.remove("hidden");
    setProgress(100,"បកប្រែបានជោគជ័យ!");
    $("startBtn").disabled=false;
    jobId=null;
    return;
   }
-
-  if(d.status==="failed"){
-   throw Error(d.message||"ការបកប្រែបរាជ័យ");
-  }
-
+  if(d.status==="failed")throw Error(d.error||d.message||"ការបកប្រែបរាជ័យ");
   jobTimer=setTimeout(pollJob,3000);
-
  }catch(e){
-  status("កំហុស៖ "+e.message);
+  status("មានបញ្ហា៖ "+e.message);
   $("startBtn").disabled=false;
  }
 }
 
 $("pauseBtn").onclick=()=>{
+ paused=true;
  clearTimeout(jobTimer);
- status("បានផ្អាកការពិនិត្យស្ថានភាព។ Server អាចនៅតែដំណើរការ។");
+ status("បានផ្អាកការពិនិត្យ។ Job នៅ Server អាចនៅតែដំណើរការ។");
 };
 
 $("stopBtn").onclick=()=>{
+ paused=true;
  clearTimeout(jobTimer);
  jobId=null;
- status("បានបញ្ឈប់ការពិនិត្យ Job។ វាមិនបញ្ជាក់ថា Server បានលុប Job ទេ។");
+ status("បានបញ្ឈប់ការពិនិត្យ Job។ មិនទាន់បញ្ជាក់ថា Server បានលុប Job ទេ។");
  $("startBtn").disabled=false;
 };
-</script>
 
-</div>
+updateBlur();
+</script>
 </body>
 </html>
