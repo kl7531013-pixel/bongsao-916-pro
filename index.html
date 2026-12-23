@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BongSao 9:16 ពេញ Pro (v2.3)</title>
+  <title>BongSao 9:16 ពេញ Pro (v2.4)</title>
   <meta name="theme-color" content="#0b0f19" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="./manifest.json?v=2.3" />
+  <link rel="manifest" href="./manifest.json?v=2.4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=2.3" />
+  <link rel="stylesheet" href="./style.css?v=2.4" />
 </head>
 <body>
   <div class="app">
@@ -30,32 +30,17 @@
         </svg>
       </button>
       <div class="title-wrap">
-        <h1>BongSao 9:16 ពេញ Pro <span class="badge-v">v2.3</span></h1>
-        <p>ទម្រង់ 9:16 ពេញ • កូដ ៥ ឯកសារ • Gemini Key Rotation</p>
+        <h1>BongSao 9:16 ពេញ Pro <span class="badge-v">v2.4</span></h1>
+        <p>ព្រិលអូតូតាមតួអក្សរ • Gemini Auto Key Rotation • Progress % ពិត</p>
       </div>
-      <button id="fullscreenBtn" class="blue" style="width:auto; margin-left:auto;">⛶ ពេញ</button>
-    </div>
-
-    <div class="card">
-      <h2>📱 ផ្ទៃកម្មវិធី 9:16 (អូសឡើងចុះដើម្បីតម្រង់កម្ពស់ព្រិល)</h2>
-      <div class="stage-wrap">
-        <div class="stage-frame">
-          <canvas id="stage" width="1080" height="1920"></canvas>
-        </div>
-        <div class="pill-row">
-          <button class="primary" id="playBtn">▶️ ចាក់</button>
-          <button id="backBtn">⏪ -1s</button>
-          <button id="fwdBtn">⏩ +1s</button>
-          <span class="muted" id="timeLabel" style="flex:0 0 auto;">00:00 / 00:00</span>
-        </div>
-      </div>
+      <button id="dlLogoBtn" class="blue" style="width:auto; margin-left:auto;">Logo 512</button>
     </div>
 
     <div class="card">
       <h2>📂 ជ្រើសរើសវីដេអូចូល &amp; កាត់ជាកង់ៗ</h2>
       <div class="grid-3">
         <label class="file-btn primary">
-          🎬 ជ្រើសរើសវីដេអូ
+          🎬 ជ្រើសរើសវីដេអូចូល
           <input type="file" id="videoInput" accept="video/*" />
         </label>
         <label class="file-btn">
@@ -73,47 +58,67 @@
     </div>
 
     <div class="card">
-      <h2>⏱️ តាមដានការបកប្រែផ្ទាល់</h2>
-      <div class="muted" id="longStats" style="margin-bottom:6px;">0.0% • 00:00 / 00:00 • Wake Lock: បិទ</div>
-      <div class="progress-bar"><div class="progress-fill" id="longProgress"></div></div>
+      <h2>⏱️ វីដេអូវែង — តាមដានការបកប្រែផ្ទាល់</h2>
+      <div style="margin-bottom:8px;">
+        <div class="muted" id="longStats" style="margin-bottom:6px;">0.0% • 00:00 / 00:00 • Wake Lock: បិទ</div>
+        <div class="progress-bar"><div class="progress-fill" id="longProgress"></div></div>
+      </div>
+
       <div class="monitor-grid">
-        <div class="monitor-box"><span class="muted">ភាគរយ</span><strong id="trPct">0.0%</strong></div>
+        <div class="monitor-box"><span class="muted">ភាគរយបកប្រែ</span><strong id="trPct">0.0%</strong></div>
         <div class="monitor-box"><span class="muted">នាទីវីដេអូ</span><strong id="trVideoTime">00:00 / 00:00</strong></div>
-        <div class="monitor-box"><span class="muted">Elapsed / ETA</span><strong id="trElapsed">00:00 / --:--</strong></div>
+        <div class="monitor-box"><span class="muted">ពេលដើរ (Elapsed)</span><strong id="trElapsed">00:00</strong></div>
+        <div class="monitor-box"><span class="muted">នៅសល់ (ETA)</span><strong id="trEta">--:--</strong></div>
         <div class="monitor-box"><span class="muted">Key កំពុងប្រើ</span><strong id="trActiveKey">-</strong></div>
       </div>
-      <div class="grid-3" style="margin-top:8px;">
+
+      <div class="grid-3" style="margin-top:10px;">
         <button class="primary" id="startLongBtn">▶️ ចាប់ផ្តើម</button>
         <button class="warn" id="pauseLongBtn">⏸️ ផ្អាក</button>
         <button class="danger" id="stopLongBtn">⏹️ បញ្ឈប់</button>
       </div>
-      <div class="grid-2" style="margin-top:8px;">
+
+      <div class="grid-2" style="margin-top:10px;">
         <select id="geminiModel">
           <option value="gemini-2.5-flash" selected>gemini-2.5-flash</option>
           <option value="gemini-2.5-pro">gemini-2.5-pro</option>
           <option value="gemini-2.0-flash">gemini-2.0-flash</option>
         </select>
-        <button id="exportSrtBtn" class="blue">💾 ទាញយក .SRT</button>
+        <button id="exportSrtBtn" class="blue">💾 ទាញយក .SRT ខ្មែរ</button>
       </div>
       <div id="trLog" class="log-box"></div>
     </div>
 
     <div class="card">
-      <h2>📌 ចំណងជើង &amp; អក្សរខ្មែរ (.SRT)</h2>
-      <div class="grid-2" style="margin-bottom:8px;">
-        <input type="text" id="titleInput" value="រឿងខ្លីបកប្រែភាសាខ្មែរ" />
+      <h2>📱 ផ្ទៃ 9:16 ពេញ (អូសឡើងចុះដើម្បីតម្រង់កម្ពស់ព្រិល)</h2>
+      <div class="stage-wrap">
+        <canvas id="stage" width="540" height="960"></canvas>
         <div class="pill-row">
-          <button data-pos="left" class="posBtn active">ឆ្វេង</button>
-          <button data-pos="center" class="posBtn">កណ្តាល</button>
-          <button data-pos="right" class="posBtn">ស្តាំ</button>
+          <button class="primary" id="playBtn">▶️ ចាក់</button>
+          <button id="backBtn">⏪ -1s</button>
+          <button id="fwdBtn">⏩ +1s</button>
+          <span class="muted" id="timeLabel" style="flex:0 0 auto;">00:00 / 00:00</span>
         </div>
       </div>
-      <textarea id="srtText" rows="4">1
+    </div>
+
+    <div class="card">
+      <h2>📌 ចំណងជើងជ្រុងលើ &amp; អក្សរខ្មែរ (.SRT)</h2>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <input type="text" id="titleInput" value="រឿងខ្លីបកប្រែភាសាខ្មែរ" />
+        <div class="pill-row">
+          <button data-pos="left" class="posBtn active">📍 ឆ្វេង</button>
+          <button data-pos="center" class="posBtn">📍 កណ្តាល</button>
+          <button data-pos="right" class="posBtn">📍 ស្តាំ</button>
+        </div>
+      </div>
+      <textarea id="srtText" rows="5">1
 00:00:00,000 --> 00:00:05,000
 អក្សរខ្មែរជំនួយស្វ័យប្រវត្តិ</textarea>
-      <div class="grid-2" style="margin-top:8px;">
-        <button class="blue" id="autoSubBtn">✨ បកប្រែស្វ័យប្រវត្តិ</button>
-        <button class="primary" id="exportBtn">📥 នាំចេញ 9:16 (WebM)</button>
+      <div class="grid-3" style="margin-top:8px;">
+        <button class="blue" id="autoSubBtn">✨ បកប្រែអក្សរខ្មែរស្វ័យប្រវត្តិ</button>
+        <button id="copyTitleBtn">📋 ចម្លងចំណងជើង</button>
+        <button class="primary" id="exportBtn">📥 ទាញយកវីដេអូ (WebM)</button>
       </div>
     </div>
 
@@ -123,34 +128,34 @@
         <label class="slider-label">
           របៀបបិទបាំង
           <select id="blurMode">
-            <option value="char" selected>ព្រិលអូតូតាមតួអក្សរ</option>
-            <option value="fixed">ព្រិលថេរ</option>
-            <option value="solid">ផ្នែកបិទរឹងទឹក</option>
+            <option value="char" selected>ព្រិលអូតូតាមប្រវែងតួអក្សរ</option>
+            <option value="fixed">ព្រិលថេរតាមបន្ទាត់ (Fixed Blur)</option>
+            <option value="solid">ផ្នែកបិទរឹងទឹក (Solid Box)</option>
           </select>
         </label>
         <label class="slider-label">
-          កម្ពស់ Y: <span id="yVal">53%</span>
+          កម្ពស់ជួរអក្សរ (Y): <span id="yVal">53%</span>
           <input type="range" id="ySlider" min="15" max="90" value="53" />
         </label>
         <label class="slider-label">
-          ទទឹង W: <span id="wVal">86%</span>
+          ដែនទទឹងអតិបរមា: <span id="wVal">86%</span>
           <input type="range" id="wSlider" min="30" max="100" value="86" />
         </label>
         <label class="slider-label">
-          កម្ពស់ H: <span id="hVal">16%</span>
+          កម្ពស់តួអក្សរ: <span id="hVal">16%</span>
           <input type="range" id="hSlider" min="5" max="35" value="16" />
         </label>
       </div>
     </div>
 
     <div class="card">
-      <h2>🔑 Gemini API Keys (5 Slots)</h2>
+      <h2>🔑 Gemini API Keys (ប្តូរស្វ័យប្រវត្តិពេល 429/403/5xx)</h2>
       <div id="keysWrap"></div>
     </div>
   </div>
 
   <video id="srcVideo" crossorigin="anonymous" playsinline style="display:none;"></video>
-  <script src="./app.js?v=2.3"></script>
+  <script src="./app.js?v=2.4"></script>
 </body>
 </html>
 :root {
@@ -166,83 +171,49 @@
   --danger: #ef4444;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body {
+body {
   margin: 0;
-  padding: 0;
+  font-family: "Noto Sans Khmer", system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
-  font-family: "Noto Sans Khmer", system-ui, sans-serif;
   line-height: 1.5;
+  padding-bottom: 56px;
 }
-.app {
-  width: 100%;
-  max-width: 540px;
-  margin: 0 auto;
-  padding: 10px 10px 64px;
-}
+.app { max-width: 960px; margin: 0 auto; padding: 12px; }
 .topbar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 12px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 16px; padding: 12px; margin-bottom: 12px;
 }
 .logo-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: #0f172a;
-  padding: 0;
-  cursor: pointer;
-  flex: 0 0 auto;
-  overflow: hidden;
+  width: 52px; height: 52px; border-radius: 12px;
+  border: 1px solid var(--border); background: #0f172a;
+  padding: 0; cursor: pointer; flex: 0 0 auto; overflow: hidden;
 }
 .logo-btn svg { width: 100%; height: 100%; display: block; }
-.title-wrap h1 { margin: 0; font-size: 16px; font-weight: 800; }
-.title-wrap p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+.title-wrap h1 { margin: 0; font-size: 17px; font-weight: 800; }
+.title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 .badge-v {
-  background: var(--accent);
-  color: #052e16;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 999px;
-  margin-left: 6px;
+  background: var(--accent); color: #052e16; font-size: 11px;
+  font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 6px;
 }
 .card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 12px;
-  margin-bottom: 10px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 16px; padding: 14px; margin-bottom: 12px;
 }
-.card h2 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 480px) {
+.card h2 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) {
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
 }
 button, .file-btn, select, input[type="text"], input[type="password"], textarea {
-  font-family: inherit;
-  font-size: 13px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--panel-2);
-  color: var(--text);
+  font-family: inherit; font-size: 13px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
 }
 button, .file-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 10px 12px;
-  font-weight: 700;
-  cursor: pointer;
-  width: 100%;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 12px; font-weight: 700; cursor: pointer; width: 100%;
 }
 .file-btn input[type="file"] { display: none; }
 button.primary, .file-btn.primary { background: var(--accent); color: #052e16; border-color: transparent; }
@@ -250,465 +221,104 @@ button.blue { background: var(--accent-2); color: #fff; border-color: transparen
 button.warn { background: var(--warn); color: #1f1300; border-color: transparent; }
 button.danger { background: var(--danger); color: #fff; border-color: transparent; }
 input[type="text"], input[type="password"], textarea, select {
-  width: 100%;
-  padding: 10px 12px;
-  background: #0d1320;
+  width: 100%; padding: 10px 12px; background: #0d1320;
 }
-textarea { resize: vertical; min-height: 84px; }
-.stage-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.stage-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: #000;
-}
+textarea { resize: vertical; min-height: 92px; }
+.stage-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 canvas#stage {
-  width: 100%;
-  height: 100%;
-  display: block;
+  width: 100%; max-width: 340px; aspect-ratio: 9 / 16;
+  background: #000; border-radius: 16px; border: 1px solid var(--border);
   touch-action: none;
 }
-.pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; }
 .pill-row > * { flex: 1 1 auto; }
 .posBtn.active { outline: 2px solid var(--accent); background: #143326; }
 .progress-bar {
-  width: 100%;
-  height: 12px;
-  background: #0d1320;
-  border-radius: 999px;
-  overflow: hidden;
-  border: 1px solid var(--border);
+  width: 100%; height: 14px; background: #0d1320;
+  border-radius: 999px; overflow: hidden; border: 1px solid var(--border);
 }
 .progress-fill {
-  height: 100%;
-  width: 0%;
+  height: 100%; width: 0%;
   background: linear-gradient(90deg, var(--accent-2), var(--accent));
   transition: width 0.25s ease;
 }
-.chunks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chunks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .chunk {
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: #0d1320;
-  border: 1px solid var(--border);
-  font-size: 12px;
-  cursor: pointer;
-  width: auto;
+  padding: 6px 10px; border-radius: 999px; background: #0d1320;
+  border: 1px solid var(--border); font-size: 12px; cursor: pointer; width: auto;
 }
 .chunk.active { background: var(--accent); color: #052e16; font-weight: 700; border-color: transparent; }
 .muted { color: var(--muted); font-size: 12px; }
 .key-row {
-  display: grid;
-  grid-template-columns: 58px 1fr 68px;
-  gap: 6px;
-  align-items: center;
-  margin-bottom: 6px;
+  display: grid; grid-template-columns: 60px 1fr 70px; gap: 8px;
+  align-items: center; margin-bottom: 8px;
 }
 .key-row button.on { background: var(--accent); color: #052e16; }
 .key-row button.off { background: #1e293b; color: var(--muted); }
 .monitor-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  margin-top: 8px;
-  font-size: 12px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px; margin-top: 10px; font-size: 12px;
 }
 .monitor-box { background: #0d1320; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
-.monitor-box strong { display: block; font-size: 13px; color: #fff; margin-top: 2px; }
+.monitor-box strong { display: block; font-size: 14px; color: #fff; margin-top: 2px; }
 .log-box {
-  margin-top: 8px;
-  background: #080c14;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px;
-  max-height: 130px;
-  overflow: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  margin-top: 10px; background: #080c14; border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px; max-height: 150px; overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
 }
 .log-ok { color: #4ade80; }
 .log-warn { color: #fbbf24; }
 .log-err { color: #f87171; }
 .slider-label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
 .slider-label span { color: var(--text); font-weight: 600; }
-const STORAGE_KEYS = "bongsao_keys_v23";
-const STORAGE_SRT = "bongsao_srt_v23";
-const srcVideo = document.getElementById("srcVideo");
-const canvas = document.getElementById("stage");
-const ctx = canvas.getContext("2d");
-const keysWrap = document.getElementById("keysWrap");
-const srtTextEl = document.getElementById("srtText");
-
-let durationSec = 0, activeChunkStart = 0, titlePos = "left", wakeLock = null;
-let longTimer = null, longPaused = false, longStopped = false;
-let trStartedAt = 0, trPausedAccum = 0, trPauseStart = 0, trCompletedChunks = 0, trTotalChunks = 0, keyCursor = 0;
-const keyCooldowns = new Map();
-
-if (localStorage.getItem(STORAGE_SRT)) srtTextEl.value = localStorage.getItem(STORAGE_SRT);
-srtTextEl.addEventListener("input", () => localStorage.setItem(STORAGE_SRT, srtTextEl.value));
-
-function logTr(msg, cls = "") {
-  const box = document.getElementById("trLog");
-  const d = document.createElement("div");
-  if (cls) d.className = cls;
-  d.textContent = `[${new Date().toLocaleTimeString("en-GB", { hour12: false })}] ${msg}`;
-  box.appendChild(d);
-  box.scrollTop = box.scrollHeight;
-}
-function fmtMMSS(sec) {
-  const s = Math.max(0, Math.floor(sec));
-  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-}
-function fmtSRT(sec) {
-  const ms = Math.max(0, Math.floor(sec * 1000));
-  const h = String(Math.floor(ms / 3600000)).padStart(2, "0");
-  const m = String(Math.floor((ms % 3600000) / 60000)).padStart(2, "0");
-  const s = String(Math.floor((ms % 60000) / 1000)).padStart(2, "0");
-  return `${h}:${m}:${s},${String(ms % 1000).padStart(3, "0")}`;
-}
-
-document.getElementById("fullscreenBtn").onclick = () => {
-  const el = document.querySelector(".stage-frame");
-  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-};
-
-function loadKeys() {
-  try { const r = JSON.parse(localStorage.getItem(STORAGE_KEYS) || "[]"); if (Array.isArray(r) && r.length === 5) return r; } catch {}
-  return Array.from({ length: 5 }, () => ({ key: "", on: true }));
-}
-function saveKeys() {
-  const arr = [...keysWrap.querySelectorAll(".key-row")].map(row => ({
-    key: row.querySelector("input").value.trim(),
-    on: row.querySelector("button").dataset.on === "1"
-  }));
-  localStorage.setItem(STORAGE_KEYS, JSON.stringify(arr));
-}
-function initKeys() {
-  keysWrap.innerHTML = "";
-  loadKeys().forEach((item, i) => {
-    const row = document.createElement("div");
-    row.className = "key-row";
-    row.innerHTML = `<span class="muted">Key ${i + 1}</span><input type="password" placeholder="AIza..." value="${item.key || ""}" /><button type="button" data-on="${item.on ? "1" : "0"}" class="${item.on ? "on" : "off"}">${item.on ? "ON" : "OFF"}</button>`;
-    const inp = row.querySelector("input"), btn = row.querySelector("button");
-    inp.addEventListener("input", saveKeys);
-    btn.addEventListener("click", () => {
-      const next = btn.dataset.on !== "1";
-      btn.dataset.on = next ? "1" : "0";
-      btn.textContent = next ? "ON" : "OFF";
-      btn.className = next ? "on" : "off";
-      saveKeys();
-    });
-    keysWrap.appendChild(row);
-  });
-}
-initKeys();
-
-function getActiveKeys() {
-  return [...keysWrap.querySelectorAll(".key-row")].map((row, idx) => ({
-    idx, key: row.querySelector("input").value.trim(), on: row.querySelector("button").dataset.on === "1"
-  })).filter(x => x.on && /^AIza[0-9A-Za-z\-_]{20,}$/.test(x.key));
-}
-
-document.getElementById("videoInput").addEventListener("change", e => {
-  const f = e.target.files?.[0];
-  if (!f) return;
-  srcVideo.src = URL.createObjectURL(f);
-  srcVideo.onloadedmetadata = () => {
-    durationSec = srcVideo.duration || 60;
-    buildChunks();
-    trCompletedChunks = 0;
-    updateMonitor("ត្រៀមបកប្រែ");
-    logTr(`ផ្ទុកវីដេអូ: ${fmtMMSS(durationSec)}`, "log-ok");
-  };
-});
-
-function buildChunks() {
-  const list = document.getElementById("chunkList");
-  list.innerHTML = "";
-  const size = Math.max(10, Number(document.getElementById("chunkSizeSec").value || 60));
-  const total = Math.max(1, Math.ceil((durationSec || 600) / size));
-  trTotalChunks = total;
-  for (let i = 0; i < total; i++) {
-    const start = i * size;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chunk" + (i === 0 ? " active" : "");
-    b.textContent = `កង់ ${i + 1}`;
-    b.onclick = () => {
-      activeChunkStart = start;
-      if (srcVideo.readyState >= 1) srcVideo.currentTime = start;
-      list.querySelectorAll(".chunk").forEach(el => el.classList.remove("active"));
-      b.classList.add("active");
-    };
-    list.appendChild(b);
-  }
-}
-document.getElementById("chunkSizeSec").addEventListener("change", () => { buildChunks(); updateMonitor(); });
-
-const ySlider = document.getElementById("ySlider"), wSlider = document.getElementById("wSlider"), hSlider = document.getElementById("hSlider");
-function syncLabels() {
-  document.getElementById("yVal").textContent = `${ySlider.value}%`;
-  document.getElementById("wVal").textContent = `${wSlider.value}%`;
-  document.getElementById("hVal").textContent = `${hSlider.value}%`;
-}
-[ySlider, wSlider, hSlider].forEach(s => s.addEventListener("input", syncLabels));
-syncLabels();
-
-let dragging = false;
-function setY(clientY) {
-  const r = canvas.getBoundingClientRect();
-  ySlider.value = Math.max(15, Math.min(90, Math.round(((clientY - r.top) / r.height) * 100)));
-  syncLabels();
-}
-canvas.addEventListener("pointerdown", e => { dragging = true; setY(e.clientY); });
-window.addEventListener("pointermove", e => { if (dragging) setY(e.clientY); });
-window.addEventListener("pointerup", () => { dragging = false; });
-
-document.querySelectorAll(".posBtn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    titlePos = btn.dataset.pos || "left";
-    document.querySelectorAll(".posBtn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-  });
-});
-
-document.getElementById("srtInput").addEventListener("change", async e => {
-  const f = e.target.files?.[0];
-  if (!f) return;
-  srtTextEl.value = await f.text();
-  localStorage.setItem(STORAGE_SRT, srtTextEl.value);
-});
-
-function parseSrt(text) {
-  const toSec = t => {
-    const m = t.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
-    return m ? (+m[1])*3600 + (+m[2])*60 + (+m[3]) + (+m[4])/1000 : null;
-  };
-  return text.split(/\r?\n\r?\n/).map(block => {
-    const lines = block.split(/\r?\n/).filter(Boolean);
-    if (lines.length < 2) return null;
-    const tm = lines[1].match(/(.+?)\s*-->\s*(.+)/);
-    if (!tm) return null;
-    const start = toSec(tm[1]), end = toSec(tm[2]);
-    return (start === null || end === null) ? null : { start, end, text: lines.slice(2).join("\n") };
-  }).filter(Boolean);
-}
-
-function render() {
-  ctx.fillStyle = "#000";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  if (srcVideo.readyState >= 2) {
-    const vw = srcVideo.videoWidth || 1080, vh = srcVideo.videoHeight || 1920;
-    const scale = Math.max(canvas.width / vw, canvas.height / vh);
-    const dw = vw * scale, dh = vh * scale;
-    ctx.drawImage(srcVideo, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-  }
-  const title = document.getElementById("titleInput").value.trim();
-  if (title) {
-    ctx.font = "700 44px 'Noto Sans Khmer', sans-serif";
-    const pad = 32, tw = Math.min(canvas.width - pad * 2, ctx.measureText(title).width + 56);
-    let tx = pad;
-    if (titlePos === "center") tx = (canvas.width - tw) / 2;
-    if (titlePos === "right") tx = canvas.width - tw - pad;
-    ctx.fillStyle = "rgba(11,15,25,0.78)";
-    ctx.fillRect(tx, 32, tw, 84);
-    ctx.fillStyle = "#f8fafc";
-    ctx.textAlign = "left";
-    ctx.fillText(title, tx + 28, 88, tw - 56);
-  }
-  const cues = parseSrt(srtTextEl.value);
-  const cur = srcVideo.currentTime || 0;
-  const cue = cues.find(c => cur >= c.start && cur <= c.end);
-  const maxW = canvas.width * (Number(wSlider.value) / 100);
-  const boxH = canvas.height * (Number(hSlider.value) / 100);
-  const boxY = canvas.height * (Number(ySlider.value) / 100) - boxH / 2;
-  if (cue) {
-    const mode = document.getElementById("blurMode").value;
-    const charRatio = Math.min(1, Math.max(0.25, cue.text.length / 26));
-    const boxW = mode === "char" ? Math.max(220, maxW * charRatio) : maxW;
-    const boxX = (canvas.width - boxW) / 2;
-    if (mode === "solid") {
-      ctx.fillStyle = "#0b0f19";
-      ctx.fillRect(boxX, boxY, boxW, boxH);
-    } else {
-      ctx.save();
-      ctx.filter = mode === "char" ? "blur(18px)" : "blur(24px)";
-      ctx.fillStyle = "rgba(15,23,42,0.72)";
-      ctx.fillRect(boxX, boxY, boxW, boxH);
-      ctx.restore();
-    }
-    ctx.font = "700 48px 'Noto Sans Khmer', sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#fde047";
-    ctx.fillText(cue.text, canvas.width / 2, boxY + boxH / 2 + 18, maxW - 32);
-  }
-  document.getElementById("timeLabel").textContent = `${fmtMMSS(srcVideo.currentTime || 0)} / ${fmtMMSS(durationSec || 0)}`;
-  requestAnimationFrame(render);
-}
-requestAnimationFrame(render);
-
-document.getElementById("playBtn").onclick = () => srcVideo.paused ? srcVideo.play().catch(() => {}) : srcVideo.pause();
-document.getElementById("backBtn").onclick = () => srcVideo.currentTime = Math.max(0, (srcVideo.currentTime || 0) - 1);
-document.getElementById("fwdBtn").onclick = () => srcVideo.currentTime = Math.min(durationSec || 99999, (srcVideo.currentTime || 0) + 1);
-
-function getElapsedSec() {
-  if (!trStartedAt) return 0;
-  return Math.max(0, ((longPaused ? trPauseStart : Date.now()) - trStartedAt - trPausedAccum) / 1000);
-}
-function updateMonitor(status = "", keyLabel = null) {
-  const chunkSec = Math.max(10, Number(document.getElementById("chunkSizeSec").value || 60));
-  const total = Math.max(1, trTotalChunks || Math.ceil((durationSec || 600) / chunkSec));
-  const done = Math.min(total, trCompletedChunks);
-  const pct = Math.min(100, (done / total) * 100);
-  const elapsed = getElapsedSec();
-  const eta = done > 0 && done < total ? fmtMMSS((elapsed / done) * (total - done)) : (done >= total && trStartedAt ? "00:00" : "--:--");
-  document.getElementById("trPct").textContent = `${pct.toFixed(1)}%`;
-  document.getElementById("trVideoTime").textContent = `${fmtMMSS(done * chunkSec)} / ${fmtMMSS(total * chunkSec)}`;
-  document.getElementById("trElapsed").textContent = `${fmtMMSS(elapsed)} / ${eta}`;
-  if (keyLabel !== null) document.getElementById("trActiveKey").textContent = keyLabel;
-  document.getElementById("longProgress").style.width = `${pct.toFixed(1)}%`;
-  document.getElementById("longStats").textContent = `${pct.toFixed(1)}% • ${fmtMMSS(done * chunkSec)} / ${fmtMMSS(total * chunkSec)} • Wake Lock: ${wakeLock ? "បើក" : "បិទ"}${status ? ` • ${status}` : ""}`;
-}
-
-async function callGemini(prompt) {
-  const keys = getActiveKeys();
-  if (!keys.length) throw new Error("មិនមាន Gemini API Key ដែល ON");
-  const model = document.getElementById("geminiModel").value || "gemini-2.5-flash";
-  const now = Date.now();
-  for (let i = 0; i < keys.length * 2; i++) {
-    if (longStopped) throw new Error("បានបញ្ឈប់");
-    const slot = keys[keyCursor % keys.length];
-    keyCursor = (keyCursor + 1) % keys.length;
-    if ((keyCooldowns.get(slot.key) || 0) > now) continue;
-    updateMonitor(`Key ${slot.idx + 1}`, `Key ${slot.idx + 1}`);
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(slot.key)}`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-    });
-    if (res.status === 429 || res.status === 403 || res.status >= 500) {
-      keyCooldowns.set(slot.key, Date.now() + 60000);
-      logTr(`Key ${slot.idx + 1} HTTP ${res.status}`, "log-warn");
-      continue;
-    }
-    const data = await res.json();
-    return (data?.candidates?.[0]?.content?.parts?.[0]?.text || "").trim();
-  }
-  throw new Error("Key ទាំងអស់អស់កូតា");
-}
-
-async function runPipeline() {
-  const chunkSec = Math.max(10, Number(document.getElementById("chunkSizeSec").value || 60));
-  const totalSec = durationSec > 0 ? durationSec : 600;
-  const total = Math.max(1, Math.ceil(totalSec / chunkSec));
-  trTotalChunks = total; trCompletedChunks = 0; trStartedAt = Date.now(); trPausedAccum = 0;
-  longPaused = false; longStopped = false;
-  try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch {}
-  clearInterval(longTimer);
-  longTimer = setInterval(() => updateMonitor(), 500);
-  const parsed = parseSrt(srtTextEl.value);
-  const blocks = [];
-  try {
-    for (let i = 0; i < total; i++) {
-      while (longPaused && !longStopped) await new Promise(r => setTimeout(r, 250));
-      if (longStopped) break;
-      const start = i * chunkSec, end = Math.min(totalSec, (i + 1) * chunkSec);
-      const sample = parsed.filter(c => c.end >= start && c.start <= end).map(c => c.text).join(" / ") || srtTextEl.value;
-      const kh = await callGemini(`បកប្រែជាភាសាខ្មែរខ្លីងាយយល់សម្រាប់ 9:16៖\n${sample}`);
-      blocks.push(`${i + 1}\n${fmtSRT(start)} --> ${fmtSRT(end)}\n${kh}`);
-      srtTextEl.value = blocks.join("\n\n");
-      localStorage.setItem(STORAGE_SRT, srtTextEl.value);
-      trCompletedChunks = i + 1;
-      updateMonitor(`រួច ${trCompletedChunks}/${total}`);
-    }
-    updateMonitor(longStopped ? "⏹️ បានបញ្ឈប់" : "✅ រួចរាល់!");
-  } catch (e) {
-    updateMonitor(`❌ ${e.message}`);
-    logTr(e.message, "log-err");
-  } finally {
-    clearInterval(longTimer);
-    if (wakeLock) { try { await wakeLock.release(); } catch {} wakeLock = null; }
-  }
-}
-
-document.getElementById("startLongBtn").onclick = runPipeline;
-document.getElementById("autoSubBtn").onclick = runPipeline;
-document.getElementById("pauseLongBtn").onclick = () => {
-  if (!trStartedAt) return;
-  if (!longPaused) { longPaused = true; trPauseStart = Date.now(); updateMonitor("⏸️ ផ្អាក"); }
-  else { trPausedAccum += Date.now() - trPauseStart; longPaused = false; updateMonitor("បន្ត..."); }
-};
-document.getElementById("stopLongBtn").onclick = () => { longStopped = true; longPaused = false; };
-document.getElementById("exportSrtBtn").onclick = () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([srtTextEl.value || ""], { type: "text/plain;charset=utf-8" }));
-  a.download = "bongsao-916-khmer.srt";
-  a.click();
-};
-document.getElementById("exportBtn").onclick = () => {
-  const stream = canvas.captureStream(30);
-  const rec = new MediaRecorder(stream, { mimeType: "video/webm" });
-  const chunks = [];
-  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-  rec.onstop = () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
-    a.download = "bongsao-916-full.webm";
-    a.click();
-  };
-  rec.start();
-  srcVideo.currentTime = activeChunkStart;
-  srcVideo.play().catch(() => {});
-  setTimeout(() => { srcVideo.pause(); rec.stop(); }, 15000);
-};
-updateMonitor("ត្រៀមបកប្រែ");
-
-        const CACHE_NAME = 'bongsao-pro-v2-3';
-const ASSETS = [
-  './?v=2.3',
-  './index.html?v=2.3',
-  './style.css?v=2.3',
-  './app.js?v=2.3',
-  './manifest.json?v=2.3'
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {}));
+const CACHE_NAME = 'bongsao-pro-v2-4';
+const ASSETS = ['./?v=2.4', './index.html?v=2.4', './style.css?v=2.4', './app.js?v=2.4', './manifest.json?v=2.4'];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));
   self.skipWaiting();
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-  );
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
   self.clients.claim();
 });
-
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    fetch(event.request)
-      .then((res) => {
-        if (res && res.status === 200 && event.request.url.startsWith(self.location.origin)) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
-        }
-        return res;
-      })
-      .catch(() => caches.match(event.request))
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    fetch(e.request).then((res) => {
+      if (res && res.status === 200 && e.request.url.startsWith(self.location.origin)) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(e.request))
   );
 });
-        {
+const CACHE_NAME = 'bongsao-pro-v2-4';
+const ASSETS = ['./?v=2.4', './index.html?v=2.4', './style.css?v=2.4', './app.js?v=2.4', './manifest.json?v=2.4'];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));
+  self.skipWaiting();
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
+  self.clients.claim();
+});
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    fetch(e.request).then((res) => {
+      if (res && res.status === 200 && e.request.url.startsWith(self.location.origin)) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(e.request))
+  );
+});
+{
   "name": "BongSao 9:16 ពេញ Pro",
   "short_name": "BongSao 9:16",
-  "start_url": "./?v=2.3",
+  "start_url": "./?v=2.4",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
