@@ -1,0 +1,17 @@
+{
+  "name": "bongsao-916-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BongSao 9:16 ពេញ Pro Khmer AI Video Dubbing",
+  "scripts": {
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/assets": "^3.0.5"
+  }
+}

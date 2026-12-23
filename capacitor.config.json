@@ -1,0 +1,8 @@
+{
+  "appId": "com.bongsao.nine16pro",
+  "appName": "BongSao 9:16 ពេញ Pro",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
