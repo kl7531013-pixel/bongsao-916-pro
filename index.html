@@ -9,7 +9,7 @@
 :root{--bg:#0b0f19;--panel:#151e2e;--border:#2b3a52;--text:#f1f5f9;--muted:#9caec4;--green:#22c55e;--blue:#2563eb;--red:#ef4444;--amber:#f59e0b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Khmer",sans-serif;line-height:1.6;padding-bottom:30px}
-.app{max-width:880px;margin:auto;padding:12px}
+.app{max-width:900px;margin:auto;padding:12px}
 header,.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:15px;margin-bottom:13px}
 header{text-align:center}
 header h2{color:var(--green);margin:0}
@@ -30,15 +30,21 @@ button:disabled{opacity:.5}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1;min-width:120px}
 #previewBox{position:relative;width:min(100%,340px);aspect-ratio:9/16;background:#000;margin:12px auto;border:2px solid #334155;border-radius:13px;overflow:hidden;touch-action:none;user-select:none}
-#videoPreview{width:100%;height:100%;object-fit:contain}
-.overlay-box{position:absolute;cursor:grab;touch-action:none;user-select:none}
+#videoPreview{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#previewBox.playing #videoPreview{pointer-events:auto}
+.overlay-box{position:absolute;cursor:grab;touch-action:none;user-select:none;z-index:20}
 .overlay-box:active{cursor:grabbing}
 #titlePreview{top:3%;left:3%;width:94%;font-weight:bold;color:white;text-shadow:2px 2px 5px black;padding:4px 6px;border:1px dashed rgba(255,255,255,.35);border-radius:6px;background:rgba(0,0,0,.22)}
-#blurPreview{top:70%;left:7%;width:86%;height:10%;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);border:1.5px dashed #fff;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center}
-#blurPreview.solid{backdrop-filter:none;background:#090d16;border-style:solid}
-#blurPreview.erase-inner{background:rgba(10,15,25,.88);backdrop-filter:blur(14px);border-color:#67e8c0}
+#blurPreview{top:70%;left:7%;width:86%;height:10%;background:rgba(6,10,18,.96);backdrop-filter:blur(18px);border:1.5px solid #67e8c0;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center}
+#blurPreview.solid{backdrop-filter:none;background:#04070d;border-style:solid}
+#blurPreview.erase-inner{background:rgba(2,5,12,.99);backdrop-filter:blur(24px);border-color:#22c55e}
 #khmerOverlayText{color:#fef08a;font-weight:bold;font-size:13px;line-height:1.25;text-shadow:0 1px 4px #000;pointer-events:none;max-width:100%;overflow:hidden}
-.resize-handle{position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;background:var(--green);border:2px solid #0b0f19;border-radius:4px;cursor:nwse-resize}
+#logoPreview{top:3%;right:3%;width:68px;height:68px;border:1px dashed #67e8c0;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.35);z-index:25}
+#logoPreview img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#tickerBar{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:4px 0;overflow:hidden;white-space:nowrap;z-index:24;pointer-events:none}
+#tickerText{display:inline-block;padding-left:100%;animation:marquee 14s linear infinite}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-200%)}}
+.resize-handle{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;background:var(--green);border:2px solid #0b0f19;border-radius:5px;cursor:nwse-resize;z-index:30}
 .badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11px;background:#0d1523;border:1px solid var(--border);margin:2px}
 .badge.active{border-color:var(--green);color:var(--green)}
 .badge.exhausted{border-color:var(--red);color:#fca5a5;text-decoration:line-through}
@@ -47,6 +53,7 @@ progress{width:100%;height:18px}
 .chunks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chunk{width:auto;padding:7px 11px;font-size:12px}
 .chunk.active{background:var(--blue)}
+.chunk.done{background:#14532d;border-color:var(--green)}
 .hidden{display:none}
 a{color:#67e8c0}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.app{padding:8px}}
@@ -57,7 +64,7 @@ a{color:#67e8c0}
 
 <header>
 <h2>🎬 BONGSAO 9:16 ពេញ PRO</h2>
-<p>Khmer AI Video Dubbing • Auto Blur • Subtitle • MP4 • Multi-Key Auto Rotate</p>
+<p>Khmer AI Video Dubbing • Real Human Voice Cover • Auto Blur • Multi-Key Auto Rotate</p>
 </header>
 
 <section class="card">
@@ -66,25 +73,30 @@ a{color:#67e8c0}
 <p class="muted" id="videoInfo">មិនទាន់មានវីដេអូ</p>
 <div id="previewBox">
   <video id="videoPreview" controls playsinline></video>
+  <div id="logoPreview" class="overlay-box">
+    <img id="logoImg" alt="Logo">
+    <div class="resize-handle" data-target="logo"></div>
+  </div>
   <div id="titlePreview" class="overlay-box">
     <span id="titleText"></span>
     <div class="resize-handle" data-target="title"></div>
   </div>
-  <div id="blurPreview" class="overlay-box">
+  <div id="blurPreview" class="overlay-box erase-inner">
     <span id="khmerOverlayText"></span>
     <div class="resize-handle" data-target="blur"></div>
   </div>
+  <div id="tickerBar"><span id="tickerText"></span></div>
 </div>
 <div class="row">
 <button id="backBtn">⏪ -1 វិនាទី</button>
 <button id="playBtn" class="primary">▶ ចាក់</button>
 <button id="forwardBtn">⏩ +1 វិនាទី</button>
 </div>
-<p class="muted">💡 អ្នកអាចអូស (Drag) ដោយដៃ និងទាញជ្រុងខាងក្រោមស្ដាំ (Resize) លើចំណងជើង និងប្រអប់ Blur/អក្សរខ្មែរផ្ទាល់។</p>
+<p class="muted">💡 ផ្អាកវីដេអូដើម្បីអូស (Drag) និងទាញជ្រុងបៃតង (Resize) លើប្រអប់ព្រិល ចំណងជើង និង Logo។</p>
 </section>
 
 <section class="card">
-<h3>② ភាសាបកប្រែ</h3>
+<h3>② ភាសាបកប្រែ & សំឡេង AI + Cover មនុស្សពិត</h3>
 <label>ភាសាដើម</label>
 <select id="sourceLanguage">
 <option value="Auto">ស្វ័យប្រវត្តិ</option>
@@ -97,11 +109,51 @@ a{color:#67e8c0}
 </select>
 <label>ភាសាលទ្ធផល</label>
 <input value="ភាសាខ្មែរ (Khmer)" disabled>
-<label>សំឡេងខ្មែរ</label>
+<label>របៀបផលិតសំឡេង</label>
+<select id="voiceEngineMode">
+  <option value="hybrid_ai_cover" selected>ផ្សំគ្នា: សំឡេង AI + Cover មនុស្សពិត</option>
+  <option value="ai_only">សំឡេង AI សុទ្ធ (Edge-TTS)</option>
+  <option value="human_cover_only">Cover មនុស្សពិតសុទ្ធ (Voice Conversion)</option>
+</select>
+<label>សំឡេងខ្មែរមូលដ្ឋាន (AI)</label>
 <select id="voice">
 <option value="km-KH-PisethNeural">ប្រុស - Piseth</option>
 <option value="km-KH-SreymomNeural">ស្រី - Sreymom</option>
 </select>
+<div class="grid">
+  <div>
+    <label>ប្រភេទតួអង្គ</label>
+    <select id="characterAgeGender">
+      <option value="auto_cast">ស្វ័យប្រវត្តិតាមតួអង្គ</option>
+      <option value="male_adult">ប្រុសពេញវ័យ</option>
+      <option value="female_adult">ស្រីពេញវ័យ</option>
+      <option value="boy_kid">ក្មេងប្រុស</option>
+      <option value="girl_kid">ក្មេងស្រី</option>
+      <option value="old_man">ចាស់ប្រុស</option>
+      <option value="old_woman">ចាស់ស្រី</option>
+    </select>
+  </div>
+  <div>
+    <label>អារម្មណ៍ / ចរិតតួ</label>
+    <select id="characterMood">
+      <option value="auto_emotion">ស្របតាមតួអង្គ</option>
+      <option value="gentle">តួស្លូត / ទន់ភ្លន់</option>
+      <option value="fierce">តួកាច / ម៉ឺងម៉ាត់</option>
+      <option value="dramatic">តួរឿង / មានអារម្មណ៍</option>
+    </select>
+  </div>
+</div>
+<label><input type="checkbox" id="voiceCoverEnable" checked> បើកមុខងារ Cover មនុស្សពិត & AI ចាប់សំឡេងមនុស្សពិតបំឡែងដាក់តួអង្គ</label>
+<label>កម្រិតលាយសំឡេង Cover មនុស្សពិត: <span id="coverBlendLabel">75%</span></label>
+<input type="range" id="coverBlend" min="0" max="100" value="75">
+<label>ជ្រើសរើស File សំឡេងមនុស្សពិត (Cover Sample)</label>
+<input type="file" id="voiceSampleFile" accept="audio/*">
+<div class="row" style="margin-top:8px">
+  <button type="button" class="amber" id="recVoiceBtn">🎙 ថតសំឡេងមនុស្សពិត</button>
+  <button type="button" class="danger" id="stopRecBtn" disabled>⏹ ឈប់ថត</button>
+  <button type="button" id="playSampleBtn" disabled>▶ ស្ដាប់គំរូ</button>
+</div>
+<p class="muted" id="voiceSampleInfo">មិនទាន់មានសំឡេង Cover មនុស្សពិត (អាចថតផ្ទាល់ ឬជ្រើស File)</p>
 <label>របៀបសំឡេង</label>
 <select id="audioMode">
 <option value="replace">ជំនួសសំឡេងដើម</option>
@@ -110,7 +162,7 @@ a{color:#67e8c0}
 </section>
 
 <section class="card">
-<h3>③ កាត់វីដេអូជាកង់</h3>
+<h3>③ កាត់វីដេអូជាកង់ (គាំទ្រ ១.២ ម៉ោង+)</h3>
 <label>រយៈពេលក្នុងមួយកង់</label>
 <select id="chunkSize">
 <option value="30">30 វិនាទី</option>
@@ -118,11 +170,13 @@ a{color:#67e8c0}
 <option value="180">3 នាទី</option>
 <option value="300">5 នាទី</option>
 </select>
+<label><input type="checkbox" id="sequentialQueue" checked> ទម្លាក់កង់បកប្រែម្ដងមួយកង់ៗរហូតដល់ចប់ (មិនដាច់ មិនទាក់)</label>
 <div id="chunkList" class="chunks"></div>
-<p class="muted">ការកាត់កង់ត្រូវបានគ្រប់គ្រងដោយ Backend នៅពេលបកប្រែ។</p>
+<p class="muted" id="chunkSummary">រង់ចាំផ្ទុកវីដេអូ...</p>
 </section>
+
 <section class="card">
-<h3>④ ចំណងជើង និងអក្សរខ្មែរ</h3>
+<h3>④ ចំណងជើង អក្សរខ្មែររត់ & Logo</h3>
 <label>ចំណងជើងរឿង</label>
 <input id="videoTitle" placeholder="បញ្ចូលចំណងជើងរឿង">
 <label>ទីតាំងចំណងជើង</label>
@@ -131,26 +185,36 @@ a{color:#67e8c0}
 <option value="center">កណ្ដាល</option>
 <option value="right">ស្ដាំ</option>
 </select>
-<label><input type="checkbox" id="autoKhmerSubtitle" checked> ដាក់អក្សរខ្មែរជំនួសស្វ័យប្រវត្តិលើប្រអប់ Blur</label>
+<label><input type="checkbox" id="autoKhmerSubtitle" checked> ដាក់អក្សរខ្មែរជំនួសស្វ័យប្រវត្តិលើប្រអប់ព្រិល</label>
+<div class="grid">
+  <div>
+    <label><input type="checkbox" id="tickerEnable" checked> អក្សរខ្មែររត់ក្នុងវីដេអូ (បើក/បិទ)</label>
+    <input id="tickerTextInput" placeholder="អត្ថបទអក្សររត់ (ទទេ = យកពីចំណងជើង/SRT)">
+  </div>
+  <div>
+    <label><input type="checkbox" id="logoEnable" checked> ដាក់ Logo លើវីដេអូ (បើក/បិទ)</label>
+    <input type="file" id="logoFile" accept="image/*">
+  </div>
+</div>
 <label>ដាក់ SRT</label>
 <input type="file" id="srtFile" accept=".srt,.txt">
 <label>ឬបញ្ចូល SRT</label>
-<textarea id="srtText" rows="5" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;អក្សរខ្មែរ"></textarea>
+<textarea id="srtText" rows="4" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;អក្សរខ្មែរ"></textarea>
 </section>
 
 <section class="card">
-<h3>⑤ កំណត់ Blur អក្សរដើម & ចាប់អក្សរស្វ័យប្រវត្តិ</h3>
+<h3>⑤ កំណត់ Blur អក្សរដើម & ចាប់អក្សរម៉ត់</h3>
 <label>របៀប Blur</label>
 <select id="blurMode">
+<option value="mask_khmer">បិទតួអក្សរខាងក្នុងម៉ត់ + ដាក់អក្សរខ្មែរជំនួសស្វ័យប្រវត្តិ</option>
 <option value="auto">AI រកអក្សរដោយស្វ័យប្រវត្តិ</option>
-<option value="mask_khmer">ព្រិលមាត់/លុបអក្សរខាងក្នុង + ដាក់អក្សរខ្មែរស្វ័យប្រវត្តិ</option>
 <option value="fixed">Fixed Blur</option>
 <option value="solid">Solid Box</option>
 </select>
-<label><input type="checkbox" id="eraseInnerText" checked> ព្រិលមាត់/ចាប់លុបអក្សរខាងក្នុងមិនឲ្យច្បាស់</label>
+<label><input type="checkbox" id="eraseInnerText" checked> ព្រិលមាត់បិទតួអក្សរខាងក្នុងមិនឲ្យឃើញ ឬចេញហួស</label>
 <label><input type="checkbox" id="autoSnapText" checked> ចាប់អក្សរដោយអូតូ (មិនឲ្យហួសតួអក្សរលើអេក្រង់)</label>
 <div class="row" style="margin-top:8px">
-  <button type="button" class="amber" id="snapNowBtn">🎯 ចាប់អក្សរឥឡូវនេះ</button>
+  <button type="button" class="amber" id="snapNowBtn">🎯 ចាប់អក្សរម៉ត់ឥឡូវនេះ</button>
   <button type="button" id="resetBoxBtn">↺ កំណត់ប្រអប់ដើម</button>
 </div>
 <label>ទីតាំង X: <span id="xLabel">7%</span></label>
@@ -161,19 +225,22 @@ a{color:#67e8c0}
 <input type="range" id="blurW" min="15" max="100" value="86">
 <label>កម្ពស់: <span id="hLabel">10%</span></label>
 <input type="range" id="blurH" min="4" max="35" value="10">
-<p class="muted" id="snapInfo">ការចាប់អក្សរស្វ័យប្រវត្តិប្រើ Canvas ពិនិត្យតួអក្សរលើ Frame បច្ចុប្បន្ន និងផ្ញើព័ត៌មានទៅ Backend។</p>
+<p class="muted" id="snapInfo">ប្រអប់ព្រិលបិទតួអក្សរខាងក្នុងម៉ត់ និងអាចអូស/បង្រួមបង្រីកដោយដៃ។</p>
 </section>
 
 <section class="card">
-<h3>⑥ ភ្ជាប់ AI Backend & API Keys (៥–៦ ឃី Auto Rotate)</h3>
+<h3>⑥ ភ្ជាប់ AI Backend & API Keys (៥–៦ ឃី លាក់/បើកបាន)</h3>
 <label>Render Backend URL</label>
 <input id="backendUrl" value="https://kung-sao-9-16-pro-1.onrender.com">
-<label>API Keys (៥–៦ ឃី — មួយបន្ទាត់មួយឃី ឬខណ្ឌដោយក្បៀស)</label>
-<textarea id="apiKeysInput" rows="5" placeholder="KEY_1&#10;KEY_2&#10;KEY_3&#10;KEY_4&#10;KEY_5&#10;KEY_6"></textarea>
 <div class="row" style="margin-top:8px">
+  <button type="button" id="toggleKeyVaultBtn">🙈 លាក់ / បង្ហាញ API Keys</button>
   <button type="button" class="blue" id="saveKeysBtn">💾 រក្សាទុក Keys</button>
   <button type="button" id="rotateKeyBtn">🔄 ប្ដូរ Key ម្ដង</button>
   <button type="button" id="resetKeysBtn">♻ កំណត់កូតាឡើងវិញ</button>
+</div>
+<div id="keyVaultWrap" style="margin-top:8px">
+  <label>API Keys (៥–៦ ឃី — មួយបន្ទាត់មួយឃី)</label>
+  <textarea id="apiKeysInput" rows="5" placeholder="KEY_1&#10;KEY_2&#10;KEY_3&#10;KEY_4&#10;KEY_5&#10;KEY_6"></textarea>
 </div>
 <div id="keyPoolStatus" class="status" style="margin-top:8px"></div>
 <button id="checkServer" style="margin-top:8px">ពិនិត្យ Server</button>
@@ -184,7 +251,10 @@ a{color:#67e8c0}
 <h3>⑦ បកប្រែវីដេអូជាសំឡេងខ្មែរ</h3>
 <div id="status" class="status">សូមជ្រើសរើសវីដេអូជាមុន។</div>
 <progress id="progress" value="0" max="100"></progress>
-<p id="progressText" class="muted">0%</p>
+<div class="row" style="margin-top:6px">
+  <p id="progressText" class="muted" style="margin:0">0%</p>
+  <p id="clockText" class="muted" style="margin:0;text-align:right">នាទីដើរ: 00:00 / 00:00</p>
+</div>
 <div class="grid">
 <button class="primary" id="startBtn">▶ ចាប់ផ្ដើមបកប្រែ</button>
 <button id="pauseBtn">⏸ ផ្អាកការពិនិត្យ</button>
@@ -196,393 +266,391 @@ a{color:#67e8c0}
 <h3>⑧ វីដេអូខ្មែររួចរាល់</h3>
 <video id="resultVideo" controls playsinline style="width:100%;border-radius:10px"></video>
 <a id="downloadLink" download="BongSao-Khmer.mp4">
-<button class="primary">📥 ទាញយកវីដេអូ</button>
+<button class="primary">📥 ទាញយកវីដេអូ MP4</button>
 </a>
 </section>
 
 </div>
+
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
 
-const STORAGE_KEYS = "bongsao_api_keys_v1";
-let videoFile=null,videoURL=null,jobTimer=null,jobId=null;
-let paused=false;
-let keyPool=[];
-let currentKeyIndex=0;
-let exhaustedKeys=new Set();
-let srtCues=[];
+const STORAGE_KEYS = "bongsao_api_keys_v3";
+let videoFile=null,videoURL=null,logoFile=null,voiceSampleFile=null,voiceSampleURL=null;
+let mediaRecorder=null,recChunks=[];
+let jobTimer=null,jobId=null,paused=false,cancelled=false;
+let keyPool=[],currentKeyIndex=0,exhaustedKeys=new Set(),keysHidden=false;
+let srtCues=[],completedChunks=new Set(),elapsedSec=0,clockTimer=null;
 
 const boxState = {
   blur: { x:7, y:70, w:86, h:10 },
-  title: { x:3, y:3, w:94, h:10 }
+  title: { x:3, y:3, w:94, h:10 },
+  logo: { x:74, y:3, w:22, h:12 }
 };
 
-const video=$("videoPreview");
-const previewBox=$("previewBox");
-const blurEl=$("blurPreview");
-const titleEl=$("titlePreview");
+const video=$("videoPreview"), previewBox=$("previewBox");
+const blurEl=$("blurPreview"), titleEl=$("titlePreview"), logoEl=$("logoPreview");
 
-function status(message){ $("status").textContent=message; }
-function backend(){ return $("backendUrl").value.trim().replace(/\/+$/,""); }
-function clamp(v,min,max){ return Math.max(min,Math.min(max,v)); }
+const status = m => $("status").textContent=m;
+const backend = () => $("backendUrl").value.trim().replace(/\/+$/,"");
+const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
+const fmtTime = s => {
+  const sec=Math.max(0,Math.floor(s||0));
+  const h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), r=sec%60;
+  return (h?String(h).padStart(2,"0")+":":"")+String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");
+};
 
-function parseKeys(raw){ return raw.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean).slice(0,8); }
-
+/* API KEY VAULT (5-6 KEYS + AUTO ROTATE) */
+const parseKeys = raw => raw.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean).slice(0,8);
 function loadKeys(){
- try{
-  const saved=JSON.parse(localStorage.getItem(STORAGE_KEYS)||"[]");
-  if(Array.isArray(saved)&&saved.length){
-   keyPool=saved;
-   $("apiKeysInput").value=saved.join("\n");
-  }
- }catch(e){}
- renderKeyPool();
-}
-
-function saveKeys(){
- keyPool=parseKeys($("apiKeysInput").value);
- currentKeyIndex=0;
- exhaustedKeys.clear();
- localStorage.setItem(STORAGE_KEYS,JSON.stringify(keyPool));
- renderKeyPool();
- status(keyPool.length ? `បានរក្សាទុក ${keyPool.length} API Keys` : "បានសម្អាត API Keys");
-}
-
-function rotateToNextKey(reason=""){
- if(!keyPool.length)return null;
- exhaustedKeys.add(currentKeyIndex);
- if(exhaustedKeys.size>=keyPool.length)exhaustedKeys.clear();
- for(let i=1;i<=keyPool.length;i++){
-  const idx=(currentKeyIndex+i)%keyPool.length;
-  if(!exhaustedKeys.has(idx)){ currentKeyIndex=idx; break; }
- }
- renderKeyPool();
- if(reason)status(`Key អស់កូតា (${reason}) → ប្ដូរទៅ Key #${currentKeyIndex+1} ដោយស្វ័យប្រវត្តិ`);
- return keyPool[currentKeyIndex];
-}
-
-function renderKeyPool(){
- const el=$("keyPoolStatus");
- if(!keyPool.length){
-  el.textContent="មិនទាន់មាន API Keys (អាចបញ្ចូល ៥–៦ ឃីដើម្បីប្ដូរស្វ័យប្រវត្តិ)";
-  return;
- }
- el.innerHTML=`សរុប ${keyPool.length} Keys • កំពុងប្រើ Key #${currentKeyIndex+1}<br>`+
-  keyPool.map((k,i)=>{
-   const cls=i===currentKeyIndex?"badge active":exhaustedKeys.has(i)?"badge exhausted":"badge";
-   const mask=k.length>8?k.slice(0,4)+"..."+k.slice(-4):k;
-   return `<span class="${cls}">#${i+1} ${mask}</span>`;
-  }).join("");
-}
-
-async function fetchWithKeyRotation(url,options={},maxAttempts=null){
- const attempts=maxAttempts||Math.max(1,keyPool.length||1);
- let lastErr=null;
- for(let i=0;i<attempts;i++){
-  const activeKey=keyPool[currentKeyIndex]||"";
-  const headers=new Headers(options.headers||{});
-  if(activeKey){
-   headers.set("X-API-Key",activeKey);
-   headers.set("X-API-Keys",keyPool.join(","));
-  }
   try{
-   const res=await fetch(url,{...options,headers});
-   const raw=await res.text();
-   let data;
-   try{ data=raw?JSON.parse(raw):{}; }
-   catch(e){ throw Error("Backend ផ្ញើ HTML ជំនួស JSON (HTTP "+res.status+")។"); }
-   const msg=(data.error||data.message||"").toLowerCase();
-   const quotaHit=res.status===429||res.status===402||res.status===403||
-     msg.includes("quota")||msg.includes("limit")||msg.includes("exhausted")||msg.includes("rate");
-   if(quotaHit && keyPool.length>1){
-    lastErr=Error(data.error||data.message||"HTTP "+res.status);
-    rotateToNextKey(`HTTP ${res.status}`);
-    continue;
-   }
-   if(!res.ok) throw Error(data.error||data.message||"HTTP "+res.status);
-   return data;
-  }catch(e){
-   lastErr=e;
-   if(i<attempts-1 && keyPool.length>1){ rotateToNextKey(e.message); continue; }
-   throw e;
-  }
- }
- throw lastErr||Error("បរាជ័យ");
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEYS)||"[]");
+    if(Array.isArray(saved)&&saved.length){ keyPool=saved; $("apiKeysInput").value=saved.join("\n"); }
+  }catch(e){}
+  renderKeyPool();
 }
-
+function saveKeys(){
+  keyPool=parseKeys($("apiKeysInput").value);
+  currentKeyIndex=0; exhaustedKeys.clear();
+  localStorage.setItem(STORAGE_KEYS,JSON.stringify(keyPool));
+  renderKeyPool();
+  status(keyPool.length?`បានរក្សាទុក ${keyPool.length} API Keys`:"បានសម្អាត API Keys");
+}
+function rotateToNextKey(reason=""){
+  if(!keyPool.length)return null;
+  exhaustedKeys.add(currentKeyIndex);
+  if(exhaustedKeys.size>=keyPool.length)exhaustedKeys.clear();
+  for(let i=1;i<=keyPool.length;i++){
+    const idx=(currentKeyIndex+i)%keyPool.length;
+    if(!exhaustedKeys.has(idx)){ currentKeyIndex=idx; break; }
+  }
+  renderKeyPool();
+  if(reason)status(`Key អស់កូតា (${reason}) → ចូល Key #${currentKeyIndex+1} ដោយស្វ័យប្រវត្តិ`);
+  return keyPool[currentKeyIndex];
+}
+function renderKeyPool(){
+  const el=$("keyPoolStatus");
+  if(!keyPool.length){ el.textContent="មិនទាន់មាន API Keys (បញ្ចូល ៥–៦ ឃីដើម្បីប្ដូរស្វ័យប្រវត្តិ)"; return; }
+  el.innerHTML=`សរុប ${keyPool.length} Keys • កំពុងប្រើ Key #${currentKeyIndex+1}<br>`+
+    keyPool.map((k,i)=>{
+      const cls=i===currentKeyIndex?"badge active":exhaustedKeys.has(i)?"badge exhausted":"badge";
+      const mask=keysHidden?"••••":(k.length>8?k.slice(0,4)+"..."+k.slice(-4):k);
+      return `<span class="${cls}">#${i+1} ${mask}</span>`;
+    }).join("");
+}
+$("toggleKeyVaultBtn").onclick=()=>{
+  keysHidden=!keysHidden;
+  $("keyVaultWrap").classList.toggle("hidden",keysHidden);
+  $("apiKeysInput").style.color=keysHidden?"transparent":"white";
+  $("apiKeysInput").style.textShadow=keysHidden?"0 0 8px #9caec4":"none";
+  $("toggleKeyVaultBtn").textContent=keysHidden?"👁 បង្ហាញ API Keys":"🙈 លាក់ / បង្ហាញ API Keys";
+  renderKeyPool();
+};
 $("saveKeysBtn").onclick=saveKeys;
 $("rotateKeyBtn").onclick=()=>{ if(keyPool.length)rotateToNextKey("ប្ដូរដោយដៃ"); };
 $("resetKeysBtn").onclick=()=>{ exhaustedKeys.clear(); currentKeyIndex=0; renderKeyPool(); };
 
-$("videoFile").addEventListener("change",e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(videoURL)URL.revokeObjectURL(videoURL);
- videoFile=file;
- videoURL=URL.createObjectURL(file);
- video.src=videoURL;
- $("videoInfo").textContent=file.name+" • "+(file.size/1048576).toFixed(1)+" MB";
- video.onloadedmetadata=()=>{ updateChunks(); status("បានផ្ទុកវីដេអូរួចរាល់"); };
-});
+async function fetchWithKeyRotation(url,options={},maxAttempts=null){
+  const attempts=maxAttempts||Math.max(1,keyPool.length||1);
+  let lastErr=null;
+  for(let i=0;i<attempts;i++){
+    const activeKey=keyPool[currentKeyIndex]||"";
+    const headers=new Headers(options.headers||{});
+    if(activeKey){ headers.set("X-API-Key",activeKey); headers.set("X-API-Keys",keyPool.join(",")); }
+    try{
+      const res=await fetch(url,{...options,headers});
+      const raw=await res.text();
+      let data;
+      try{ data=raw?JSON.parse(raw):{}; }
+      catch(e){ throw Error("Backend ផ្ញើ HTML ជំនួស JSON (HTTP "+res.status+")។"); }
+      const msg=(data.error||data.message||"").toLowerCase();
+      const quotaHit=res.status===429||res.status===402||res.status===403||
+        msg.includes("quota")||msg.includes("limit")||msg.includes("exhausted")||msg.includes("rate");
+      if(quotaHit && keyPool.length>1){ lastErr=Error(data.error||data.message||"HTTP "+res.status); rotateToNextKey(`HTTP ${res.status}`); continue; }
+      if(!res.ok) throw Error(data.error||data.message||"HTTP "+res.status);
+      return data;
+    }catch(e){
+      lastErr=e;
+      if(i<attempts-1 && keyPool.length>1){ rotateToNextKey(e.message); continue; }
+      throw e;
+    }
+  }
+  throw lastErr||Error("បរាជ័យ");
+}
 
+/* VOICE COVER RECORDING & SAMPLE */
+$("coverBlend").addEventListener("input",()=>{ $("coverBlendLabel").textContent=$("coverBlend").value+"%"; });
+$("voiceSampleFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f)return;
+  if(voiceSampleURL)URL.revokeObjectURL(voiceSampleURL);
+  voiceSampleFile=f; voiceSampleURL=URL.createObjectURL(f);
+  $("voiceSampleInfo").textContent=`បានជ្រើស File Cover: ${f.name} (${(f.size/1024).toFixed(0)} KB)`;
+  $("playSampleBtn").disabled=false;
+});
+$("recVoiceBtn").onclick=async()=>{
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recChunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=e=>{ if(e.data.size)recChunks.push(e.data); };
+    mediaRecorder.onstop=()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      const blob=new Blob(recChunks,{type:mediaRecorder.mimeType||"audio/webm"});
+      if(voiceSampleURL)URL.revokeObjectURL(voiceSampleURL);
+      voiceSampleFile=new File([blob],"human-cover-sample.webm",{type:blob.type});
+      voiceSampleURL=URL.createObjectURL(blob);
+      $("voiceSampleInfo").textContent=`បានថតសំឡេង Cover មនុស្សពិត (${(blob.size/1024).toFixed(0)} KB)`;
+      $("playSampleBtn").disabled=false;
+    };
+    mediaRecorder.start();
+    $("recVoiceBtn").disabled=true; $("stopRecBtn").disabled=false;
+    status("កំពុងថតសំឡេងមនុស្សពិតសម្រាប់ Cover...");
+  }catch(e){ status("មិនអាចបើក Microphone បាន៖ "+e.message); }
+};
+$("stopRecBtn").onclick=()=>{
+  if(mediaRecorder && mediaRecorder.state!=="inactive")mediaRecorder.stop();
+  $("recVoiceBtn").disabled=false; $("stopRecBtn").disabled=true;
+};
+$("playSampleBtn").onclick=()=>{
+  if(!voiceSampleURL)return;
+  const a=new Audio(voiceSampleURL); a.play();
+};
+
+/* MEDIA & CHUNKS */
+$("videoFile").addEventListener("change",e=>{
+  const file=e.target.files[0]; if(!file)return;
+  if(videoURL)URL.revokeObjectURL(videoURL);
+  videoFile=file; videoURL=URL.createObjectURL(file); video.src=videoURL;
+  $("videoInfo").textContent=file.name+" • "+(file.size/1048576).toFixed(1)+" MB";
+    $("videoInfo").textContent=file.name+" • "+(file.size/1048576).toFixed(1)+" MB";
+  completedChunks.clear();
+  video.onloadedmetadata=()=>{ updateChunks(); updateClock(); status("បានផ្ទុកវីដេអូរួចរាល់"); };
+});
+$("logoFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f)return;
+  logoFile=f; $("logoImg").src=URL.createObjectURL(f); updateOverlays();
+});
 $("playBtn").onclick=()=>video.paused?video.play():video.pause();
 $("backBtn").onclick=()=>video.currentTime=Math.max(0,video.currentTime-1);
 $("forwardBtn").onclick=()=>video.currentTime=Math.min(video.duration||0,video.currentTime+1);
+video.addEventListener("play",()=>{ previewBox.classList.add("playing"); startClock(); });
+video.addEventListener("pause",()=>{ previewBox.classList.remove("playing"); stopClock(); });
+
+function startClock(){ stopClock(); clockTimer=setInterval(()=>{ elapsedSec++; updateClock(); },1000); }
+function stopClock(){ clearInterval(clockTimer); }
+function updateClock(){ $("clockText").textContent=`នាទីដើរ: ${fmtTime(elapsedSec)} / ${fmtTime(video.duration||0)}`; }
 
 function updateChunks(){
- if(!Number.isFinite(video.duration))return;
- const size=Number($("chunkSize").value);
- const total=Math.ceil(video.duration/size);
- const list=$("chunkList");
- list.innerHTML="";
- for(let i=0;i<total;i++){
-  const start=i*size;
-  const b=document.createElement("button");
-  b.className="chunk";
-  b.textContent="កង់ "+(i+1);
-  b.onclick=()=>{
-   video.currentTime=start;
-   list.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
-   b.classList.add("active");
-  };
-  list.appendChild(b);
- }
+  if(!Number.isFinite(video.duration))return;
+  const size=Number($("chunkSize").value), total=Math.ceil(video.duration/size);
+  const list=$("chunkList"); list.innerHTML="";
+  for(let i=0;i<total;i++){
+    const start=i*size, b=document.createElement("button");
+    b.className="chunk"+(completedChunks.has(i)?" done":"");
+    b.textContent=`កង់ ${i+1} (${fmtTime(start)})`;
+    b.onclick=()=>{ video.currentTime=start; list.querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); };
+    list.appendChild(b);
+  }
+  $("chunkSummary").textContent=`សរុប ${total} កង់ • រយៈពេលវីដេអូ ${fmtTime(video.duration)}`;
 }
 $("chunkSize").onchange=updateChunks;
 
-function syncBlurControlsFromState(){
- const b=boxState.blur;
- $("blurX").value=Math.round(b.x); $("blurY").value=Math.round(b.y);
- $("blurW").value=Math.round(b.w); $("blurH").value=Math.round(b.h);
- $("xLabel").textContent=Math.round(b.x)+"%"; $("yLabel").textContent=Math.round(b.y)+"%";
- $("wLabel").textContent=Math.round(b.w)+"%"; $("hLabel").textContent=Math.round(b.h)+"%";
+/* OVERLAYS: DRAG + RESIZE + BLUR + LOGO + TICKER */
+function syncBlurControls(){
+  const b=boxState.blur;
+  $("blurX").value=Math.round(b.x); $("blurY").value=Math.round(b.y);
+  $("blurW").value=Math.round(b.w); $("blurH").value=Math.round(b.h);
+  $("xLabel").textContent=Math.round(b.x)+"%"; $("yLabel").textContent=Math.round(b.y)+"%";
+  $("wLabel").textContent=Math.round(b.w)+"%"; $("hLabel").textContent=Math.round(b.h)+"%";
 }
-
-function updateBlur(){
- const mode=$("blurMode").value;
- const eraseInner=$("eraseInnerText").checked;
- const b=boxState.blur, t=boxState.title;
- blurEl.style.left=b.x+"%"; blurEl.style.top=b.y+"%";
- blurEl.style.width=b.w+"%"; blurEl.style.height=b.h+"%";
- blurEl.classList.toggle("solid",mode==="solid");
- blurEl.classList.toggle("erase-inner",eraseInner||mode==="mask_khmer");
- titleEl.style.left=t.x+"%"; titleEl.style.top=t.y+"%";
- titleEl.style.width=t.w+"%"; titleEl.style.height=t.h+"%";
- titleEl.style.textAlign=$("titlePosition").value;
- $("titleText").textContent=$("videoTitle").value;
- syncBlurControlsFromState();
+function updateOverlays(){
+  const mode=$("blurMode").value, eraseInner=$("eraseInnerText").checked;
+  const b=boxState.blur, t=boxState.title, l=boxState.logo;
+  blurEl.style.left=b.x+"%"; blurEl.style.top=b.y+"%"; blurEl.style.width=b.w+"%"; blurEl.style.height=b.h+"%";
+  blurEl.classList.toggle("solid",mode==="solid");
+  blurEl.classList.toggle("erase-inner",eraseInner||mode==="mask_khmer");
+  titleEl.style.left=t.x+"%"; titleEl.style.top=t.y+"%"; titleEl.style.width=t.w+"%"; titleEl.style.height=t.h+"%";
+  titleEl.style.textAlign=$("titlePosition").value;
+  $("titleText").textContent=$("videoTitle").value;
+  const showLogo=$("logoEnable").checked && Boolean(logoFile);
+  logoEl.classList.toggle("hidden",!showLogo);
+  logoEl.style.left=l.x+"%"; logoEl.style.top=l.y+"%"; logoEl.style.width=l.w+"%"; logoEl.style.height=l.h+"%";
+  const showTicker=$("tickerEnable").checked;
+  $("tickerBar").classList.toggle("hidden",!showTicker);
+  const customTicker=$("tickerTextInput").value.trim();
+  $("tickerText").textContent=customTicker||$("videoTitle").value.trim()||$("khmerOverlayText").textContent||"BONGSAO 9:16 PRO • ភាសាខ្មែរ";
+  syncBlurControls();
 }
-
-["blurX","blurY","blurW","blurH"].forEach(id=>{
- $(id).addEventListener("input",()=>{
-  boxState.blur.x=Number($("blurX").value);
-  boxState.blur.y=Number($("blurY").value);
+["blurX","blurY","blurW","blurH"].forEach(id=>$(id).addEventListener("input",()=>{
+  boxState.blur.x=Number($("blurX").value); boxState.blur.y=Number($("blurY").value);
   boxState.blur.w=clamp(Number($("blurW").value),15,100-boxState.blur.x);
   boxState.blur.h=clamp(Number($("blurH").value),4,100-boxState.blur.y);
-  updateBlur();
- });
+  updateOverlays();
+}));
+["blurMode","eraseInnerText","videoTitle","titlePosition","autoKhmerSubtitle","tickerEnable","tickerTextInput","logoEnable"].forEach(id=>{
+  $(id).addEventListener("input",updateOverlays); $(id).addEventListener("change",updateOverlays);
 });
-["blurMode","eraseInnerText","videoTitle","titlePosition","autoKhmerSubtitle"].forEach(id=>{
- $(id).addEventListener("input",updateBlur);
- $(id).addEventListener("change",updateBlur);
-});
-
 $("resetBoxBtn").onclick=()=>{
- boxState.blur={x:7,y:70,w:86,h:10};
- boxState.title={x:3,y:3,w:94,h:10};
- updateBlur();
+  boxState.blur={x:7,y:70,w:86,h:10}; boxState.title={x:3,y:3,w:94,h:10}; boxState.logo={x:74,y:3,w:22,h:12};
+  updateOverlays();
 };
 
 let dragCtx=null;
-function setupBoxInteraction(el,key){
- el.addEventListener("pointerdown",e=>{
+previewBox.addEventListener("pointerdown",e=>{
+  const handle=e.target.closest(".resize-handle");
+  const box=e.target.closest(".overlay-box");
+  if(!box)return;
+  const key=box.id==="titlePreview"?"title":box.id==="logoPreview"?"logo":"blur";
   const rect=previewBox.getBoundingClientRect();
-  const isResize=e.target.classList.contains("resize-handle");
-  dragCtx={key,mode:isResize?"resize":"move",startX:e.clientX,startY:e.clientY,rectW:rect.width,rectH:rect.height,orig:{...boxState[key]}};
-  el.setPointerCapture(e.pointerId);
-  e.stopPropagation();
- });
-}
-setupBoxInteraction(blurEl,"blur");
-setupBoxInteraction(titleEl,"title");
-
+  dragCtx={key,mode:handle?"resize":"move",startX:e.clientX,startY:e.clientY,rectW:rect.width,rectH:rect.height,orig:{...boxState[key]}};
+  previewBox.setPointerCapture(e.pointerId);
+  e.preventDefault(); e.stopPropagation();
+});
 previewBox.addEventListener("pointermove",e=>{
- if(!dragCtx)return;
- const dxPct=((e.clientX-dragCtx.startX)/dragCtx.rectW)*100;
- const dyPct=((e.clientY-dragCtx.startY)/dragCtx.rectH)*100;
- const target=boxState[dragCtx.key];
- if(dragCtx.mode==="move"){
-  target.x=clamp(dragCtx.orig.x+dxPct,0,100-target.w);
-  target.y=clamp(dragCtx.orig.y+dyPct,0,100-target.h);
- }else{
-  target.w=clamp(dragCtx.orig.w+dxPct,15,100-target.x);
-  target.h=clamp(dragCtx.orig.h+dyPct,4,100-target.y);
- }
- updateBlur();
+  if(!dragCtx)return;
+  const dx=((e.clientX-dragCtx.startX)/dragCtx.rectW)*100;
+  const dy=((e.clientY-dragCtx.startY)/dragCtx.rectH)*100;
+  const target=boxState[dragCtx.key];
+  if(dragCtx.mode==="move"){ target.x=clamp(dragCtx.orig.x+dx,0,100-target.w); target.y=clamp(dragCtx.orig.y+dy,0,100-target.h); }
+  else{ target.w=clamp(dragCtx.orig.w+dx,12,100-target.x); target.h=clamp(dragCtx.orig.h+dy,4,100-target.y); }
+  updateOverlays();
 });
 ["pointerup","pointercancel"].forEach(ev=>previewBox.addEventListener(ev,()=>{dragCtx=null;}));
 
 function snapBlurToCharacters(){
- if(!video.videoWidth||!video.videoHeight){
-  $("snapInfo").textContent="សូមផ្ទុកវីដេអូជាមុនដើម្បីចាប់អក្សរស្វ័យប្រវត្តិ។";
-  return;
- }
- const c=document.createElement("canvas");
- c.width=180; c.height=320;
- const ctx=c.getContext("2d");
- ctx.drawImage(video,0,0,c.width,c.height);
- const data=ctx.getImageData(0,0,c.width,c.height).data;
- const b=boxState.blur;
- const sMinX=clamp(Math.floor((b.x/100)*c.width)-Math.round(c.width*.08),0,c.width-2);
- const sMaxX=clamp(Math.ceil(((b.x+b.w)/100)*c.width)+Math.round(c.width*.08),sMinX+2,c.width-1);
- const sMinY=clamp(Math.floor((b.y/100)*c.height)-Math.round(c.height*.05),0,c.height-2);
- const sMaxY=clamp(Math.ceil(((b.y+b.h)/100)*c.height)+Math.round(c.height*.05),sMinY+2,c.height-1);
- let found=false,outMinX=sMaxX,outMaxX=sMinX,outMinY=sMaxY,outMaxY=sMinY;
- for(let y=sMinY;y<sMaxY;y++){
-  for(let x=sMinX;x<sMaxX;x++){
-   const i=(y*c.width+x)*4, iR=(y*c.width+(x+1))*4;
-   const lum=.299*data[i]+.587*data[i+1]+.114*data[i+2];
-   const lumR=.299*data[iR]+.587*data[iR+1]+.114*data[iR+2];
-   if(lum>185||Math.abs(lum-lumR)>95){
-    found=true;
-    if(x<outMinX)outMinX=x; if(x>outMaxX)outMaxX=x;
-    if(y<outMinY)outMinY=y; if(y>outMaxY)outMaxY=y;
-   }
+  if(!video.videoWidth||!video.videoHeight){ $("snapInfo").textContent="សូមផ្ទុកវីដេអូជាមុន។"; return; }
+  const c=document.createElement("canvas"); c.width=180; c.height=320;
+  const ctx=c.getContext("2d"); ctx.drawImage(video,0,0,c.width,c.height);
+  const data=ctx.getImageData(0,0,c.width,c.height).data, b=boxState.blur;
+  const sMinX=clamp(Math.floor((b.x/100)*c.width)-Math.round(c.width*.08),0,c.width-2);
+  const sMaxX=clamp(Math.ceil(((b.x+b.w)/100)*c.width)+Math.round(c.width*.08),sMinX+2,c.width-1);
+  const sMinY=clamp(Math.floor((b.y/100)*c.height)-Math.round(c.height*.05),0,c.height-2);
+  const sMaxY=clamp(Math.ceil(((b.y+b.h)/100)*c.height)+Math.round(c.height*.05),sMinY+2,c.height-1);
+  let found=false,outMinX=sMaxX,outMaxX=sMinX,outMinY=sMaxY,outMaxY=sMinY;
+  for(let y=sMinY;y<sMaxY;y++)for(let x=sMinX;x<sMaxX;x++){
+    const i=(y*c.width+x)*4, iR=(y*c.width+(x+1))*4;
+    const lum=.299*data[i]+.587*data[i+1]+.114*data[i+2];
+    const lumR=.299*data[iR]+.587*data[iR+1]+.114*data[iR+2];
+    if(lum>180||Math.abs(lum-lumR)>90){ found=true; outMinX=Math.min(outMinX,x); outMaxX=Math.max(outMaxX,x); outMinY=Math.min(outMinY,y); outMaxY=Math.max(outMaxY,y); }
   }
- }
- if(found){
-  const nx=clamp(((outMinX-2)/c.width)*100,0,75);
-  const ny=clamp(((outMinY-1)/c.height)*100,0,90);
-  const nw=clamp((((outMaxX+2)-outMinX)/c.width)*100,20,100-nx);
-  const nh=clamp((((outMaxY+1)-outMinY)/c.height)*100,6,100-ny);
-  boxState.blur={x:nx,y:ny,w:nw,h:nh};
-  updateBlur();
-  $("snapInfo").textContent=`ចាប់អក្សររួច: X=${nx.toFixed(0)}%, Y=${ny.toFixed(0)}%, W=${nw.toFixed(0)}%, H=${nh.toFixed(0)}%`;
- }
+  if(found){
+    const nx=clamp(((outMinX-3)/c.width)*100,0,75), ny=clamp(((outMinY-2)/c.height)*100,0,90);
+    const nw=clamp((((outMaxX+3)-outMinX)/c.width)*100,20,100-nx), nh=clamp((((outMaxY+2)-outMinY)/c.height)*100,6,100-ny);
+    boxState.blur={x:nx,y:ny,w:nw,h:nh}; updateOverlays();
+    $("snapInfo").textContent=`ចាប់អក្សរម៉ត់រួច: X=${nx.toFixed(0)}%, Y=${ny.toFixed(0)}%, W=${nw.toFixed(0)}%, H=${nh.toFixed(0)}%`;
+  }
 }
 $("snapNowBtn").onclick=snapBlurToCharacters;
+
 function parseSRT(text){
- const blocks=text.trim().split(/\r?\n\s*\r?\n/);
- const cues=[];
- const toSec=t=>{
-  const m=t.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
-  return m?(+m[1])*3600+(+m[2])*60+(+m[3])+(+m[4])/1000:0;
- };
- for(const blk of blocks){
-  const lines=blk.split(/\r?\n/);
-  const timeLine=lines.find(l=>l.includes("-->"));
-  if(!timeLine)continue;
-  const [s,e]=timeLine.split("-->");
-  const idx=lines.indexOf(timeLine);
-  const txt=lines.slice(idx+1).join(" ").trim();
-  if(txt)cues.push({start:toSec(s),end:toSec(e),text:txt});
- }
- return cues;
+  const blocks=text.trim().split(/\r?\n\s*\r?\n/), cues=[];
+  const toSec=t=>{ const m=t.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/); return m?(+m[1])*3600+(+m[2])*60+(+m[3])+(+m[4])/1000:0; };
+  for(const blk of blocks){
+    const lines=blk.split(/\r?\n/), tl=lines.find(l=>l.includes("-->"));
+    if(!tl)continue;
+    const [s,e]=tl.split("-->"), idx=lines.indexOf(tl), txt=lines.slice(idx+1).join(" ").trim();
+    if(txt)cues.push({start:toSec(s),end:toSec(e),text:txt});
+  }
+  return cues;
 }
-
 function syncKhmerSubtitle(){
- const autoSub=$("autoKhmerSubtitle").checked;
- const mode=$("blurMode").value;
- const el=$("khmerOverlayText");
- if(!autoSub && mode!=="mask_khmer"){ el.textContent=""; return; }
- const t=video.currentTime||0;
- const cue=srtCues.find(c=>t>=c.start && t<=c.end);
- el.textContent=cue?cue.text:"";
+  const autoSub=$("autoKhmerSubtitle").checked, mode=$("blurMode").value, el=$("khmerOverlayText");
+  if(!autoSub && mode!=="mask_khmer"){ el.textContent=""; return; }
+  const t=video.currentTime||0, cue=srtCues.find(c=>t>=c.start && t<=c.end);
+  el.textContent=cue?cue.text:"";
+  if(!$("tickerTextInput").value.trim() && cue)$("tickerText").textContent=cue.text;
 }
-
 video.addEventListener("timeupdate",syncKhmerSubtitle);
-$("srtFile").onchange=async e=>{
- const f=e.target.files[0];
- if(f){ const txt=await f.text(); $("srtText").value=txt; srtCues=parseSRT(txt); syncKhmerSubtitle(); }
-};
+$("srtFile").onchange=async e=>{ const f=e.target.files[0]; if(f){ const txt=await f.text(); $("srtText").value=txt; srtCues=parseSRT(txt); syncKhmerSubtitle(); } };
 $("srtText").addEventListener("input",()=>{ srtCues=parseSRT($("srtText").value); syncKhmerSubtitle(); });
 
 $("checkServer").onclick=async()=>{
- const url=backend();
- $("serverStatus").textContent="កំពុងពិនិត្យ...";
- try{
-  const d=await fetchWithKeyRotation(url+"/api/health");
-  $("serverStatus").textContent="Server ឆ្លើយតប៖ "+JSON.stringify(d);
- }catch(e){ $("serverStatus").textContent="ភ្ជាប់មិនបាន៖ "+e.message; }
+  $("serverStatus").textContent="កំពុងពិនិត្យ...";
+  try{ const d=await fetchWithKeyRotation(backend()+"/api/health"); $("serverStatus").textContent="Server ឆ្លើយតប៖ "+JSON.stringify(d); }
+  catch(e){ $("serverStatus").textContent="ភ្ជាប់មិនបាន៖ "+e.message; }
 };
-
-function setProgress(value,message){
- const n=Math.max(0,Math.min(100,Number(value)||0));
- $("progress").value=n; $("progressText").textContent=n.toFixed(1)+"%";
- if(message)status(message);
+function setProgress(val,msg){
+  const n=clamp(Number(val)||0,0,100);
+  $("progress").value=n; $("progressText").textContent=n.toFixed(1)+"%";
+  if(msg)status(msg);
 }
 
-async function startDub(){
- if(!videoFile){alert("សូមជ្រើសរើសវីដេអូ!");return;}
- if(!backend()){alert("សូមបញ្ចូល Backend URL!");return;}
- if($("autoSnapText").checked && $("blurMode").value==="auto")snapBlurToCharacters();
- clearTimeout(jobTimer); jobId=null; paused=false;
- $("startBtn").disabled=true; $("result").classList.add("hidden");
- setProgress(0,"កំពុងផ្ញើវីដេអូទៅ Server...");
- const b=boxState.blur, form=new FormData();
- form.append("video",videoFile);
- form.append("sourceLanguage",$("sourceLanguage").value);
- form.append("targetLanguage","Khmer");
- form.append("voice",$("voice").value);
- form.append("audioMode",$("audioMode").value);
- form.append("chunkSize",$("chunkSize").value);
- form.append("title",$("videoTitle").value);
- form.append("titlePosition",$("titlePosition").value);
- form.append("titleX",String(boxState.title.x.toFixed(1)));
- form.append("titleY",String(boxState.title.y.toFixed(1)));
- form.append("titleWidth",String(boxState.title.w.toFixed(1)));
- form.append("blurMode",$("blurMode").value);
- form.append("eraseInnerText",String($("eraseInnerText").checked));
- form.append("autoSnapText",String($("autoSnapText").checked));
- form.append("autoKhmerSubtitle",String($("autoKhmerSubtitle").checked));
- form.append("blurX",String(b.x.toFixed(1)));
- form.append("blurY",String(b.y.toFixed(1)));
- form.append("blurWidth",String(b.w.toFixed(1)));
- form.append("blurHeight",String(b.h.toFixed(1)));
- form.append("srtText",$("srtText").value);
- if(keyPool.length){
-  form.append("apiKeys",JSON.stringify(keyPool));
-  form.append("activeApiKey",keyPool[currentKeyIndex]);
- }
- const srt=$("srtFile").files[0];
- if(srt)form.append("srt",srt);
- try{
+async function runSingleChunkJob(chunkIndex,totalChunks){
+  const size=Number($("chunkSize").value), b=boxState.blur, form=new FormData();
+  form.append("video",videoFile);
+  form.append("chunkIndex",String(chunkIndex)); form.append("totalChunks",String(totalChunks));
+  form.append("chunkStartSec",String(chunkIndex*size)); form.append("chunkSize",String(size));
+  form.append("sourceLanguage",$("sourceLanguage").value); form.append("targetLanguage","Khmer");
+  form.append("voiceEngineMode",$("voiceEngineMode").value); form.append("voice",$("voice").value);
+  form.append("characterAgeGender",$("characterAgeGender").value); form.append("characterMood",$("characterMood").value);
+  form.append("voiceCover",String($("voiceCoverEnable").checked)); form.append("coverBlend",String($("coverBlend").value));
+  form.append("audioMode",$("audioMode").value);
+  form.append("title",$("videoTitle").value); form.append("titlePosition",$("titlePosition").value);
+  form.append("titleX",String(boxState.title.x.toFixed(1))); form.append("titleY",String(boxState.title.y.toFixed(1))); form.append("titleWidth",String(boxState.title.w.toFixed(1)));
+  form.append("blurMode",$("blurMode").value); form.append("eraseInnerText",String($("eraseInnerText").checked));
+  form.append("autoSnapText",String($("autoSnapText").checked)); form.append("autoKhmerSubtitle",String($("autoKhmerSubtitle").checked));
+  form.append("blurX",String(b.x.toFixed(1))); form.append("blurY",String(b.y.toFixed(1))); form.append("blurWidth",String(b.w.toFixed(1))); form.append("blurHeight",String(b.h.toFixed(1)));
+  form.append("logoEnable",String($("logoEnable").checked));
+  form.append("logoX",String(boxState.logo.x.toFixed(1))); form.append("logoY",String(boxState.logo.y.toFixed(1))); form.append("logoWidth",String(boxState.logo.w.toFixed(1))); form.append("logoHeight",String(boxState.logo.h.toFixed(1)));
+  form.append("tickerEnable",String($("tickerEnable").checked)); form.append("tickerText",$("tickerTextInput").value || $("videoTitle").value);
+  form.append("srtText",$("srtText").value);
+  if(logoFile)form.append("logo",logoFile);
+  if(voiceSampleFile)form.append("voiceSample",voiceSampleFile);
+  if(keyPool.length){ form.append("apiKeys",JSON.stringify(keyPool)); form.append("activeApiKey",keyPool[currentKeyIndex]); }
+  const srt=$("srtFile").files[0]; if(srt)form.append("srt",srt);
+
   const data=await fetchWithKeyRotation(backend()+"/api/video/jobs",{method:"POST",body:form});
   jobId=data.jobId||data.id;
   if(!jobId)throw Error("Backend មិនបានផ្ញើ Job ID");
-  status("បានផ្ញើវីដេអូ។ កំពុងបកប្រែ...");
-  pollJob();
- }catch(e){ status("មានបញ្ហា៖ "+e.message); $("startBtn").disabled=false; }
+
+  return new Promise((resolve,reject)=>{
+    const tick=async()=>{
+      if(cancelled)return reject(Error("បានបញ្ឈប់"));
+      if(paused){ jobTimer=setTimeout(tick,1500); return; }
+      try{
+        const d=await fetchWithKeyRotation(backend()+"/api/video/jobs/"+encodeURIComponent(jobId));
+        const overall=((chunkIndex + (Number(d.progress)||0)/100)/totalChunks)*100;
+        setProgress(overall,`កង់ ${chunkIndex+1}/${totalChunks}: ${d.message||d.status||"កំពុងបកប្រែ..."}`);
+        if(d.khmerSrt && !$("srtText").value.trim()){ $("srtText").value=d.khmerSrt; srtCues=parseSRT(d.khmerSrt); }
+        if(d.status==="completed")return resolve(d.downloadUrl||d.outputUrl);
+        if(d.status==="failed")return reject(Error(d.error||d.message||"ការបកប្រែបរាជ័យ"));
+        jobTimer=setTimeout(tick,2500);
+      }catch(e){ reject(e); }
+    };
+    tick();
+  });
+}
+
+async function startDub(){
+  if(!videoFile){alert("សូមជ្រើសរើសវីដេអូ!");return;}
+  if(!backend()){alert("សូមបញ្ចូល Backend URL!");return;}
+  if($("autoSnapText").checked)snapBlurToCharacters();
+  clearTimeout(jobTimer); cancelled=false; paused=false; elapsedSec=0; startClock();
+  $("startBtn").disabled=true; $("result").classList.add("hidden");
+  const size=Number($("chunkSize").value);
+  const totalChunks=$("sequentialQueue").checked && Number.isFinite(video.duration)?Math.max(1,Math.ceil(video.duration/size)):1;
+  let lastUrl="";
+  try{
+    for(let i=0;i<totalChunks;i++){
+      if(cancelled)break;
+      video.currentTime=i*size;
+      lastUrl=await runSingleChunkJob(i,totalChunks);
+      completedChunks.add(i); updateChunks();
+    }
+    if(!lastUrl)throw Error("Backend មិនបានផ្ញើ Download URL");
+    const url=new URL(lastUrl,backend()).href;
+    $("resultVideo").src=url; $("downloadLink").href=url; $("result").classList.remove("hidden");
+    setProgress(100,"បកប្រែគ្រប់កង់បានជោគជ័យ! អាចទាញយក MP4 បាន។");
+  }catch(e){ status("មានបញ្ហា៖ "+e.message); }
+  finally{ stopClock(); $("startBtn").disabled=false; jobId=null; }
 }
 $("startBtn").onclick=startDub;
-
-async function pollJob(){
- clearTimeout(jobTimer);
- if(!jobId||paused)return;
- try{
-  const d=await fetchWithKeyRotation(backend()+"/api/video/jobs/"+encodeURIComponent(jobId));
-  setProgress(d.progress,d.message||d.status||"កំពុងដំណើរការ...");
-  if(d.khmerSrt && !$("srtText").value.trim()){ $("srtText").value=d.khmerSrt; srtCues=parseSRT(d.khmerSrt); }
-  if(d.status==="completed"){
-   const output=d.downloadUrl||d.outputUrl;
-   if(!output)throw Error("Backend មិនបានផ្ញើ Download URL");
-   const url=new URL(output,backend()).href;
-   $("resultVideo").src=url; $("downloadLink").href=url;
-   $("result").classList.remove("hidden");
-   setProgress(100,"បកប្រែបានជោគជ័យ!");
-   $("startBtn").disabled=false; jobId=null; return;
-  }
-  if(d.status==="failed")throw Error(d.error||d.message||"ការបកប្រែបរាជ័យ");
-  jobTimer=setTimeout(pollJob,3000);
- }catch(e){ status("មានបញ្ហា៖ "+e.message); $("startBtn").disabled=false; }
-}
-
-$("pauseBtn").onclick=()=>{ paused=true; clearTimeout(jobTimer); status("បានផ្អាកការពិនិត្យ។"); };
-$("stopBtn").onclick=()=>{ paused=true; clearTimeout(jobTimer); jobId=null; status("បានបញ្ឈប់ការពិនិត្យ Job។"); $("startBtn").disabled=false; };
+$("pauseBtn").onclick=()=>{ paused=!paused; status(paused?"បានផ្អាកការពិនិត្យ។":"បន្តការពិនិត្យ..."); };
+$("stopBtn").onclick=()=>{ cancelled=true; paused=false; clearTimeout(jobTimer); stopClock(); jobId=null; status("បានបញ្ឈប់ការពិនិត្យ Job។"); $("startBtn").disabled=false; };
 
 loadKeys();
-updateBlur();
+updateOverlays();
 </script>
 </body>
 </html>
