@@ -2,655 +2,669 @@
 <html lang="km">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0f19">
-<title>BongSao 9:16 ពេញ Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BongSao 9:16 ពេញ PRO — v4 Full Audio & AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0f19;--panel:#151e2e;--border:#2b3a52;--text:#f1f5f9;--muted:#9caec4;--green:#22c55e;--blue:#2563eb;--red:#ef4444;--amber:#f59e0b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Khmer",sans-serif;line-height:1.6;padding-bottom:30px}
-.app{max-width:900px;margin:auto;padding:12px}
-header,.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:15px;margin-bottom:13px}
-header{text-align:center}
-header h2{color:var(--green);margin:0}
-header p,.muted{font-size:12px;color:var(--muted)}
-h3{font-size:16px;margin:0 0 12px;color:#67e8c0}
-label{display:block;font-size:13px;margin:10px 0 5px}
-input,select,textarea,button{width:100%;padding:11px;border-radius:9px;border:1px solid var(--border);background:#0d1523;color:white;font:inherit;font-size:14px}
-input[type=file]{background:#202c40}
-input[type=range]{padding:0}
-input[type=checkbox]{width:auto;margin-right:6px}
-button{background:#263b55;font-weight:bold;cursor:pointer}
-button.primary{background:var(--green);color:#052e16;border:0}
-button.blue{background:var(--blue);border:0}
-button.amber{background:var(--amber);color:#1f1300;border:0}
-button.danger{background:var(--red);border:0}
-button:disabled{opacity:.5}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1;min-width:120px}
-#previewBox{position:relative;width:min(100%,340px);aspect-ratio:9/16;background:#000;margin:12px auto;border:2px solid #334155;border-radius:13px;overflow:hidden;touch-action:none;user-select:none}
-#videoPreview{width:100%;height:100%;object-fit:contain;pointer-events:none}
-#previewBox.playing #videoPreview{pointer-events:auto}
-.overlay-box{position:absolute;cursor:grab;touch-action:none;user-select:none;z-index:20}
-.overlay-box:active{cursor:grabbing}
-#titlePreview{top:3%;left:3%;width:94%;font-weight:bold;color:white;text-shadow:2px 2px 5px black;padding:4px 6px;border:1px dashed rgba(255,255,255,.35);border-radius:6px;background:rgba(0,0,0,.22)}
-#blurPreview{top:70%;left:7%;width:86%;height:10%;background:rgba(6,10,18,.96);backdrop-filter:blur(18px);border:1.5px solid #67e8c0;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center}
-#blurPreview.solid{backdrop-filter:none;background:#04070d;border-style:solid}
-#blurPreview.erase-inner{background:rgba(2,5,12,.99);backdrop-filter:blur(24px);border-color:#22c55e}
-#khmerOverlayText{color:#fef08a;font-weight:bold;font-size:13px;line-height:1.25;text-shadow:0 1px 4px #000;pointer-events:none;max-width:100%;overflow:hidden}
-#logoPreview{top:3%;right:3%;width:68px;height:68px;border:1px dashed #67e8c0;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.35);z-index:25}
-#logoPreview img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-#tickerBar{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:4px 0;overflow:hidden;white-space:nowrap;z-index:24;pointer-events:none}
-#tickerText{display:inline-block;padding-left:100%;animation:marquee 14s linear infinite}
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-200%)}}
-.resize-handle{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;background:var(--green);border:2px solid #0b0f19;border-radius:5px;cursor:nwse-resize;z-index:30}
-.badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11px;background:#0d1523;border:1px solid var(--border);margin:2px}
-.badge.active{border-color:var(--green);color:var(--green)}
-.badge.exhausted{border-color:var(--red);color:#fca5a5;text-decoration:line-through}
-.status{background:#0d1523;padding:12px;border-radius:9px;font-size:13px;overflow-wrap:anywhere}
-progress{width:100%;height:18px}
-.chunks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chunk{width:auto;padding:7px 11px;font-size:12px}
-.chunk.active{background:var(--blue)}
-.chunk.done{background:#14532d;border-color:var(--green)}
-.hidden{display:none}
-a{color:#67e8c0}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.app{padding:8px}}
+:root{--bg:#0b0f19;--card:#131a2a;--line:#23304d;--acc:#3b82f6;--acc2:#10b981;--warn:#f59e0b;--danger:#ef4444;--txt:#f1f5f9;--muted:#94a3b8}
+*{box-sizing:border-box;font-family:'Noto Sans Khmer',system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);padding:12px;padding-bottom:60px}
+.wrap{max-width:720px;margin:auto}
+header{text-align:center;padding:12px 8px;background:linear-gradient(135deg,#172554,#0f172a);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+header h1{margin:0;font-size:1.25rem;color:#60a5fa}
+header p{margin:4px 0 0;font-size:.82rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:1rem;color:#93c5fd;display:flex;align-items:center;gap:6px}
+label{display:block;font-size:.83rem;color:#cbd5e1;margin:8px 0 4px}
+input[type=text],input[type=url],input[type=password],input[type=number],select,textarea{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:#0b1120;color:var(--txt);font-size:.88rem}
+textarea{min-height:86px;resize:vertical}
+input[type=file]{width:100%;font-size:.82rem;color:#cbd5e1;background:#0b1120;padding:8px;border-radius:9px;border:1px dashed var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+button{width:100%;padding:10px 12px;border:none;border-radius:10px;font-weight:600;font-size:.88rem;cursor:pointer;color:#fff;background:var(--acc)}
+button:active{transform:scale(.98)}
+button.sec{background:#334155}
+button.ok{background:var(--acc2)}
+button.warn{background:var(--warn);color:#111}
+button.bad{background:var(--danger)}
+button.sm{padding:7px 9px;font-size:.8rem}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.btn-row>button{flex:1;min-width:92px}
+
+/* 9:16 Preview Box */
+#previewBox{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;margin:10px auto;background:#000;border-radius:12px;overflow:hidden;border:2px solid var(--line);touch-action:none;user-select:none}
+#video{width:100%;height:100%;object-fit:contain;background:#000}
+.drag-item{position:absolute;touch-action:none;cursor:move;display:flex;align-items:center;justify-content:center}
+#blurBox{left:10%;top:72%;width:80%;height:12%;background:rgba(15,23,42,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px dashed #38bdf8;border-radius:6px;color:#fff;font-size:11px;text-align:center;padding:2px}
+#titleBox{left:8%;top:4%;width:84%;padding:4px 8px;background:rgba(0,0,0,.55);border:1px dashed #fbbf24;border-radius:6px;color:#fde047;font-weight:700;font-size:14px;text-align:center}
+#logoBox{right:6%;top:12%;width:56px;height:56px;border:1px dashed #34d399;border-radius:8px;overflow:hidden;display:none}
+#logoBox img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#subOverlay{position:absolute;left:5%;right:5%;bottom:6%;text-align:center;pointer-events:none;font-size:14px;font-weight:700;color:#fff;text-shadow:0 2px 4px #000,0 0 6px #000;line-height:1.35;padding:3px 6px}
+.handle{position:absolute;right:-6px;bottom:-6px;width:16px;height:16px;background:#38bdf8;border:2px solid #fff;border-radius:50%;cursor:nwse-resize}
+#titleBox .handle{background:#fbbf24}
+#logoBox .handle{background:#34d399}
+
+/* Progress */
+.bar{width:100%;height:12px;background:#0b1120;border-radius:99px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.bar>div{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#10b981);transition:width .25s}
+.status{font-size:.82rem;color:#cbd5e1;margin:4px 0;white-space:pre-wrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.75rem;background:#1e293b;color:#93c5fd;border:1px solid var(--line)}
+
+/* Key pool */
+.key-item{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.key-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc2)}
+.key-item input[type=password],.key-item input[type=text]{flex:1}
+.small-note{font-size:.76rem;color:var(--muted);margin-top:4px}
+.hidden{display:none!important}
+audio{width:100%;margin-top:6px;height:36px}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="wrap">
+  <header>
+    <h1>🎬 BONGSAO 9:16 ពេញ PRO (v4)</h1>
+    <p>សំឡេងដើម • AI TTS • Cover មនុស្សពិត • Auto Blur • SRT • MP4 • Multi-Key</p>
+  </header>
 
-<header>
-<h2>🎬 BONGSAO 9:16 ពេញ PRO</h2>
-<p>Khmer AI Video Dubbing • Real Human Voice Cover • Auto Blur • Multi-Key Auto Rotate</p>
-</header>
-
-<section class="card">
-<h3>① ជ្រើសរើសវីដេអូ</h3>
-<input type="file" id="videoFile" accept="video/*">
-<p class="muted" id="videoInfo">មិនទាន់មានវីដេអូ</p>
-<div id="previewBox">
-  <video id="videoPreview" controls playsinline></video>
-  <div id="logoPreview" class="overlay-box">
-    <img id="logoImg" alt="Logo">
-    <div class="resize-handle" data-target="logo"></div>
+  <!-- 1. VIDEO -->
+  <div class="card">
+    <h2>① ជ្រើសរើសវីដេអូ &amp; សំឡេងដើម</h2>
+    <input type="file" id="videoFile" accept="video/*">
+    <div id="previewBox">
+      <video id="video" playsinline webkit-playsinline controls></video>
+      <div id="blurBox" class="drag-item"><span id="blurLabel">ប្រអប់ព្រិល</span><div class="handle" data-target="blurBox"></div></div>
+      <div id="titleBox" class="drag-item"><span id="titleText">ចំណងជើងរឿង</span><div class="handle" data-target="titleBox"></div></div>
+      <div id="logoBox" class="drag-item"><img id="logoImg" alt="logo"><div class="handle" data-target="logoBox"></div></div>
+      <div id="subOverlay"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="sec sm" id="backBtn">⏪ -1 វិនាទី</button>
+      <button type="button" class="sm" id="playBtn">▶ ចាក់ / ផ្អាក</button>
+      <button type="button" class="sec sm" id="fwdBtn">⏩ +1 វិនាទី</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="ok sm" id="muteBtn">🔊 សំឡេងដើម: បើក</button>
+      <button type="button" class="sec sm" id="volTestBtn">🎵 តេស្តសំឡេង 100%</button>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <div><label>កម្រិតសំឡេងដើម (<span id="volVal">100</span>%)</label><input type="range" id="volRange" min="0" max="100" value="100" style="width:100%"></div>
+      <div><label>ប្រវែងវីដេអូ</label><div class="status" id="vidInfo">មិនទាន់មានវីដេអូ</div></div>
+    </div>
   </div>
-  <div id="titlePreview" class="overlay-box">
-    <span id="titleText"></span>
-    <div class="resize-handle" data-target="title"></div>
+
+  <!-- 2. VOICE & COVER -->
+  <div class="card">
+    <h2>② ភាសាបកប្រែ, សំឡេង AI &amp; Cover មនុស្សពិត</h2>
+    <div class="row">
+      <div>
+        <label>ភាសាដើម</label>
+        <select id="srcLang">
+          <option value="auto">ស្វ័យប្រវត្តិ (Auto)</option>
+          <option value="zh">ចិន (Chinese)</option>
+          <option value="en">អង់គ្លេស (English)</option>
+          <option value="th">ថៃ (Thai)</option>
+          <option value="vi">វៀតណាម (Vietnamese)</option>
+          <option value="ko">កូរ៉េ (Korean)</option>
+          <option value="ja">ជប៉ុន (Japanese)</option>
+          <option value="fr">បារាំង (French)</option>
+          <option value="id">ឥណ្ឌូនេស៊ី</option>
+        </select>
+      </div>
+      <div>
+        <label>ភាសាលទ្ធផល</label>
+        <select id="dstLang">
+          <option value="km">ភាសាខ្មែរ (Khmer)</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>តួអង្គ / សំឡេងខ្មែរ (AI)</label>
+        <select id="voiceName">
+          <option value="km-KH-PisethNeural">ប្រុស - Piseth (ធម្មជាតិ)</option>
+          <option value="km-KH-SreymomNeural">ស្រី - Sreymom (ធម្មជាតិ)</option>
+          <option value="km-KH-PisethNeural|child">ក្មេង (កែសំឡេងខ្ពស់)</option>
+          <option value="km-KH-PisethNeural|old">ចាស់ (កែសំឡេងទាប)</option>
+          <option value="km-KH-SreymomNeural|gentle">ស្លូត (ទន់ភ្លន់)</option>
+          <option value="km-KH-PisethNeural|strong">កាច (រឹងមាំ)</option>
+        </select>
+      </div>
+      <div>
+        <label>របៀបសំឡេង</label>
+        <select id="audioMode">
+          <option value="hybrid">ផ្សំគ្នា: សំឡេង AI + Cover មនុស្សពិត</option>
+          <option value="replace">សំឡេង AI សុទ្ធ (ជំនួសសំឡេងដើម)</option>
+          <option value="cover_only">Cover មនុស្សពិតសុទ្ធ</option>
+          <option value="duck">បន្ថយសំឡេងដើម + បញ្ចូលខ្មែរ</option>
+        </select>
+      </div>
+    </div>
+
+    <label>កម្រិតលាយ Cover មនុស្សពិត (<span id="coverMixVal">60</span>%)</label>
+    <input type="range" id="coverMix" min="0" max="100" value="60" style="width:100%">
+
+    <label>🎙 ជ្រើស File សំឡេង Cover ឬ ថតសំឡេងផ្ទាល់</label>
+    <input type="file" id="coverFile" accept="audio/*">
+    <div class="btn-row">
+      <button type="button" class="bad sm" id="recBtn">🎙 ថតសំឡេងមនុស្សពិត</button>
+      <button type="button" class="sec sm hidden" id="stopRecBtn">⏹ បញ្ឈប់ថត</button>
+      <button type="button" class="sec sm" id="testTtsBtn">🔊 ស្ដាប់គំរូខ្មែរ</button>
+    </div>
+    <audio id="coverPreview" controls class="hidden"></audio>
+    <div class="status" id="recStatus">មិនទាន់មានសំឡេង Cover</div>
   </div>
-  <div id="blurPreview" class="overlay-box erase-inner">
-    <span id="khmerOverlayText"></span>
-    <div class="resize-handle" data-target="blur"></div>
+
+  <!-- 3. CHUNKING -->
+  <div class="card">
+    <h2>③ កាត់វីដេអូជាកង់ (សម្រាប់វីដេអូវែង 1.2 ម៉ោង+)</h2>
+    <div class="row">
+      <div>
+        <label>រយៈពេលក្នុងមួយកង់ (វិនាទី)</label>
+        <input type="number" id="chunkSec" value="60" min="15" max="300">
+      </div>
+      <div>
+        <label>ចំនួនកង់ប៉ាន់ស្មាន</label>
+        <div class="status" id="chunkInfo" style="margin-top:10px">—</div>
+      </div>
+    </div>
+    <div class="small-note">ប្រព័ន្ធនឹងកាត់ជាកង់ៗ រត់បកប្រែម្ដងមួយកង់ដោយស្វ័យប្រវត្តិ (Wake-Lock បើកដើម្បីកុំឲ្យរលត់អេក្រង់)។</div>
   </div>
-  <div id="tickerBar"><span id="tickerText"></span></div>
-</div>
-<div class="row">
-<button id="backBtn">⏪ -1 វិនាទី</button>
-<button id="playBtn" class="primary">▶ ចាក់</button>
-<button id="forwardBtn">⏩ +1 វិនាទី</button>
-</div>
-<p class="muted">💡 ផ្អាកវីដេអូដើម្បីអូស (Drag) និងទាញជ្រុងបៃតង (Resize) លើប្រអប់ព្រិល ចំណងជើង និង Logo។</p>
-</section>
 
-<section class="card">
-<h3>② ភាសាបកប្រែ & សំឡេង AI + Cover មនុស្សពិត</h3>
-<label>ភាសាដើម</label>
-<select id="sourceLanguage">
-<option value="Auto">ស្វ័យប្រវត្តិ</option>
-<option value="Chinese">ចិន</option>
-<option value="English">អង់គ្លេស</option>
-<option value="Thai">ថៃ</option>
-<option value="Vietnamese">វៀតណាម</option>
-<option value="Korean">កូរ៉េ</option>
-<option value="Japanese">ជប៉ុន</option>
-</select>
-<label>ភាសាលទ្ធផល</label>
-<input value="ភាសាខ្មែរ (Khmer)" disabled>
-<label>របៀបផលិតសំឡេង</label>
-<select id="voiceEngineMode">
-  <option value="hybrid_ai_cover" selected>ផ្សំគ្នា: សំឡេង AI + Cover មនុស្សពិត</option>
-  <option value="ai_only">សំឡេង AI សុទ្ធ (Edge-TTS)</option>
-  <option value="human_cover_only">Cover មនុស្សពិតសុទ្ធ (Voice Conversion)</option>
-</select>
-<label>សំឡេងខ្មែរមូលដ្ឋាន (AI)</label>
-<select id="voice">
-<option value="km-KH-PisethNeural">ប្រុស - Piseth</option>
-<option value="km-KH-SreymomNeural">ស្រី - Sreymom</option>
-</select>
-<div class="grid">
-  <div>
-    <label>ប្រភេទតួអង្គ</label>
-    <select id="characterAgeGender">
-      <option value="auto_cast">ស្វ័យប្រវត្តិតាមតួអង្គ</option>
-      <option value="male_adult">ប្រុសពេញវ័យ</option>
-      <option value="female_adult">ស្រីពេញវ័យ</option>
-      <option value="boy_kid">ក្មេងប្រុស</option>
-      <option value="girl_kid">ក្មេងស្រី</option>
-      <option value="old_man">ចាស់ប្រុស</option>
-      <option value="old_woman">ចាស់ស្រី</option>
-    </select>
+  <!-- 4. TITLE, LOGO & SRT -->
+  <div class="card">
+    <h2>④ ចំណងជើង, Logo &amp; អក្សរខ្មែរ (SRT)</h2>
+    <div class="row">
+      <div>
+        <label>ចំណងជើងរឿង (អូសលើវីដេអូបាន)</label>
+        <input type="text" id="videoTitle" placeholder="បញ្ចូលចំណងជើងរឿង..." value="BongSao 9:16 PRO">
+      </div>
+      <div>
+        <label>Logo PNG/JPG (អូសលើវីដេអូបាន)</label>
+        <input type="file" id="logoFile" accept="image/*">
+      </div>
+    </div>
+    <label>ដាក់ File SRT (ឬទុកទទេឲ្យ AI បង្កើតស្វ័យប្រវត្តិ)</label>
+    <input type="file" id="srtFile" accept=".srt,.txt">
+    <label>កែ / មើលអត្ថបទ SRT</label>
+    <textarea id="srtText" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;សួស្តីអ្នកទាំងអស់គ្នា!"></textarea>
+    <div class="btn-row">
+      <button type="button" class="sec sm" id="applySrtBtn">✅ បង្ហាញ SRT លើវីដេអូ</button>
+      <button type="button" class="sec sm" id="dlSrtBtn">⬇ ទាញយក .SRT</button>
+    </div>
   </div>
-  <div>
-    <label>អារម្មណ៍ / ចរិតតួ</label>
-    <select id="characterMood">
-      <option value="auto_emotion">ស្របតាមតួអង្គ</option>
-      <option value="gentle">តួស្លូត / ទន់ភ្លន់</option>
-      <option value="fierce">តួកាច / ម៉ឺងម៉ាត់</option>
-      <option value="dramatic">តួរឿង / មានអារម្មណ៍</option>
-    </select>
+
+  <!-- 5. BLUR -->
+  <div class="card">
+    <h2>⑤ កំណត់ Blur បិទអក្សរដើម (អូស &amp; បង្រួមបង្រីកដោយដៃ)</h2>
+    <div class="row">
+      <div>
+        <label>របៀប Blur</label>
+        <select id="blurMode">
+          <option value="auto">AI រកអក្សរដោយស្វ័យប្រវត្តិ</option>
+          <option value="manual">កំណត់ដោយដៃ (អូសប្រអប់ព្រិល)</option>
+          <option value="off">បិទ Blur</option>
+        </select>
+      </div>
+      <div>
+        <label>កម្រិតព្រិល (<span id="blurAmtVal">10</span>px)</label>
+        <input type="range" id="blurAmt" min="2" max="28" value="10" style="width:100%">
+      </div>
+    </div>
+    <div class="row3" style="margin-top:6px">
+      <div><label>X: <span id="bxVal">10</span>%</label><input type="range" id="bx" min="0" max="90" value="10" style="width:100%"></div>
+      <div><label>Y: <span id="byVal">72</span>%</label><input type="range" id="by" min="0" max="92" value="72" style="width:100%"></div>
+      <div><label>ទទឹង: <span id="bwVal">80</span>%</label><input type="range" id="bw" min="10" max="100" value="80" style="width:100%"></div>
+    </div>
+    <label>កម្ពស់: <span id="bhVal">12</span>%</label>
+    <input type="range" id="bh" min="4" max="50" value="12" style="width:100%">
+    <div class="btn-row">
+      <button type="button" class="warn sm" id="snapBlurBtn">🎯 ចាប់អក្សរម៉ត់ឥឡូវនេះ</button>
+      <button type="button" class="sec sm" id="resetPosBtn">↺ កំណត់ទីតាំងដើម</button>
+    </div>
   </div>
-</div>
-<label><input type="checkbox" id="voiceCoverEnable" checked> បើកមុខងារ Cover មនុស្សពិត & AI ចាប់សំឡេងមនុស្សពិតបំឡែងដាក់តួអង្គ</label>
-<label>កម្រិតលាយសំឡេង Cover មនុស្សពិត: <span id="coverBlendLabel">75%</span></label>
-<input type="range" id="coverBlend" min="0" max="100" value="75">
-<label>ជ្រើសរើស File សំឡេងមនុស្សពិត (Cover Sample)</label>
-<input type="file" id="voiceSampleFile" accept="audio/*">
-<div class="row" style="margin-top:8px">
-  <button type="button" class="amber" id="recVoiceBtn">🎙 ថតសំឡេងមនុស្សពិត</button>
-  <button type="button" class="danger" id="stopRecBtn" disabled>⏹ ឈប់ថត</button>
-  <button type="button" id="playSampleBtn" disabled>▶ ស្ដាប់គំរូ</button>
-</div>
-<p class="muted" id="voiceSampleInfo">មិនទាន់មានសំឡេង Cover មនុស្សពិត (អាចថតផ្ទាល់ ឬជ្រើស File)</p>
-<label>របៀបសំឡេង</label>
-<select id="audioMode">
-<option value="replace">ជំនួសសំឡេងដើម</option>
-<option value="mix">លាយសំឡេងដើម និងខ្មែរ</option>
-</select>
-</section>
 
-<section class="card">
-<h3>③ កាត់វីដេអូជាកង់ (គាំទ្រ ១.២ ម៉ោង+)</h3>
-<label>រយៈពេលក្នុងមួយកង់</label>
-<select id="chunkSize">
-<option value="30">30 វិនាទី</option>
-<option value="60" selected>60 វិនាទី</option>
-<option value="180">3 នាទី</option>
-<option value="300">5 នាទី</option>
-</select>
-<label><input type="checkbox" id="sequentialQueue" checked> ទម្លាក់កង់បកប្រែម្ដងមួយកង់ៗរហូតដល់ចប់ (មិនដាច់ មិនទាក់)</label>
-<div id="chunkList" class="chunks"></div>
-<p class="muted" id="chunkSummary">រង់ចាំផ្ទុកវីដេអូ...</p>
-</section>
+  <!-- 6. BACKEND & API KEYS -->
+  <div class="card">
+    <h2>⑥ ភ្ជាប់ AI Backend &amp; API Key Pool (Auto-Rotate)</h2>
+    <label>Render Backend URL</label>
+    <input type="url" id="backendUrl" value="https://kung-sao-9-16-pro-1.onrender.com">
+    <div class="btn-row">
+      <button type="button" class="sec sm" id="checkServerBtn">🔌 ពិនិត្យ Server</button>
+      <button type="button" class="sec sm" id="toggleKeysBtn">🙈 លាក់ / បង្ហាញ API Keys</button>
+    </div>
+    <div class="status" id="serverStatus">មិនទាន់ពិនិត្យ Server</div>
 
-<section class="card">
-<h3>④ ចំណងជើង អក្សរខ្មែររត់ & Logo</h3>
-<label>ចំណងជើងរឿង</label>
-<input id="videoTitle" placeholder="បញ្ចូលចំណងជើងរឿង">
-<label>ទីតាំងចំណងជើង</label>
-<select id="titlePosition">
-<option value="left">ឆ្វេង</option>
-<option value="center">កណ្ដាល</option>
-<option value="right">ស្ដាំ</option>
-</select>
-<label><input type="checkbox" id="autoKhmerSubtitle" checked> ដាក់អក្សរខ្មែរជំនួសស្វ័យប្រវត្តិលើប្រអប់ព្រិល</label>
-<div class="grid">
-  <div>
-    <label><input type="checkbox" id="tickerEnable" checked> អក្សរខ្មែររត់ក្នុងវីដេអូ (បើក/បិទ)</label>
-    <input id="tickerTextInput" placeholder="អត្ថបទអក្សររត់ (ទទេ = យកពីចំណងជើង/SRT)">
+    <div id="keysPanel" style="margin-top:8px">
+      <label>Gemini API Keys (បើក/បិទ Slot នីមួយៗ • អស់កូតាប្ដូរស្វ័យប្រវត្តិ)</label>
+      <div id="keyList"></div>
+      <div class="btn-row">
+        <button type="button" class="ok sm" id="saveKeysBtn">💾 រក្សាទុក Keys</button>
+        <button type="button" class="sec sm" id="showPwBtn">👁 មើល/លាក់អក្សរ Key</button>
+      </div>
+      <div class="small-note">Keys ត្រូវបានរក្សាទុកក្នុងទូរសព្ទរបស់បងផ្ទាល់ (localStorage)។</div>
+    </div>
   </div>
-  <div>
-    <label><input type="checkbox" id="logoEnable" checked> ដាក់ Logo លើវីដេអូ (បើក/បិទ)</label>
-    <input type="file" id="logoFile" accept="image/*">
+
+  <!-- 7. RUN & EXPORT -->
+  <div class="card">
+    <h2>⑦ បកប្រែវីដេអូជាសំឡេងខ្មែរ &amp; ទាញយក MP4</h2>
+    <div class="status" id="jobStatus">សូមជ្រើសរើសវីដេអូជាមុន។</div>
+    <div class="bar"><div id="progBar"></div></div>
+    <div class="status"><span class="badge" id="progPct">0%</span> <span class="badge" id="elapsedTxt">00:00</span> <span class="badge" id="chunkBadge">កង់ 0/0</span></div>
+    <div class="btn-row">
+      <button type="button" class="ok" id="startBtn">▶ ចាប់ផ្ដើមបកប្រែ</button>
+      <button type="button" class="warn" id="pauseBtn">⏸ ផ្អាក</button>
+      <button type="button" class="bad" id="stopBtn">⏹ បញ្ឈប់</button>
+    </div>
+    <div id="resultBox" class="hidden" style="margin-top:10px">
+      <label>⑧ វីដេអូខ្មែររួចរាល់</label>
+      <a id="downloadLink" download="bongsaopro_khmer.mp4"><button type="button" class="ok">⬇ ទាញយក MP4 ទុកក្នុងទូរសព្ទ</button></a>
+    </div>
   </div>
-</div>
-<label>ដាក់ SRT</label>
-<input type="file" id="srtFile" accept=".srt,.txt">
-<label>ឬបញ្ចូល SRT</label>
-<textarea id="srtText" rows="4" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;អក្សរខ្មែរ"></textarea>
-</section>
-
-<section class="card">
-<h3>⑤ កំណត់ Blur អក្សរដើម & ចាប់អក្សរម៉ត់</h3>
-<label>របៀប Blur</label>
-<select id="blurMode">
-<option value="mask_khmer">បិទតួអក្សរខាងក្នុងម៉ត់ + ដាក់អក្សរខ្មែរជំនួសស្វ័យប្រវត្តិ</option>
-<option value="auto">AI រកអក្សរដោយស្វ័យប្រវត្តិ</option>
-<option value="fixed">Fixed Blur</option>
-<option value="solid">Solid Box</option>
-</select>
-<label><input type="checkbox" id="eraseInnerText" checked> ព្រិលមាត់បិទតួអក្សរខាងក្នុងមិនឲ្យឃើញ ឬចេញហួស</label>
-<label><input type="checkbox" id="autoSnapText" checked> ចាប់អក្សរដោយអូតូ (មិនឲ្យហួសតួអក្សរលើអេក្រង់)</label>
-<div class="row" style="margin-top:8px">
-  <button type="button" class="amber" id="snapNowBtn">🎯 ចាប់អក្សរម៉ត់ឥឡូវនេះ</button>
-  <button type="button" id="resetBoxBtn">↺ កំណត់ប្រអប់ដើម</button>
-</div>
-<label>ទីតាំង X: <span id="xLabel">7%</span></label>
-<input type="range" id="blurX" min="0" max="80" value="7">
-<label>ទីតាំង Y: <span id="yLabel">70%</span></label>
-<input type="range" id="blurY" min="5" max="92" value="70">
-<label>ទទឹង: <span id="wLabel">86%</span></label>
-<input type="range" id="blurW" min="15" max="100" value="86">
-<label>កម្ពស់: <span id="hLabel">10%</span></label>
-<input type="range" id="blurH" min="4" max="35" value="10">
-<p class="muted" id="snapInfo">ប្រអប់ព្រិលបិទតួអក្សរខាងក្នុងម៉ត់ និងអាចអូស/បង្រួមបង្រីកដោយដៃ។</p>
-</section>
-
-<section class="card">
-<h3>⑥ ភ្ជាប់ AI Backend & API Keys (៥–៦ ឃី លាក់/បើកបាន)</h3>
-<label>Render Backend URL</label>
-<input id="backendUrl" value="https://kung-sao-9-16-pro-1.onrender.com">
-<div class="row" style="margin-top:8px">
-  <button type="button" id="toggleKeyVaultBtn">🙈 លាក់ / បង្ហាញ API Keys</button>
-  <button type="button" class="blue" id="saveKeysBtn">💾 រក្សាទុក Keys</button>
-  <button type="button" id="rotateKeyBtn">🔄 ប្ដូរ Key ម្ដង</button>
-  <button type="button" id="resetKeysBtn">♻ កំណត់កូតាឡើងវិញ</button>
-</div>
-<div id="keyVaultWrap" style="margin-top:8px">
-  <label>API Keys (៥–៦ ឃី — មួយបន្ទាត់មួយឃី)</label>
-  <textarea id="apiKeysInput" rows="5" placeholder="KEY_1&#10;KEY_2&#10;KEY_3&#10;KEY_4&#10;KEY_5&#10;KEY_6"></textarea>
-</div>
-<div id="keyPoolStatus" class="status" style="margin-top:8px"></div>
-<button id="checkServer" style="margin-top:8px">ពិនិត្យ Server</button>
-<div id="serverStatus" class="status" style="margin-top:8px">មិនទាន់ពិនិត្យ Server</div>
-</section>
-
-<section class="card">
-<h3>⑦ បកប្រែវីដេអូជាសំឡេងខ្មែរ</h3>
-<div id="status" class="status">សូមជ្រើសរើសវីដេអូជាមុន។</div>
-<progress id="progress" value="0" max="100"></progress>
-<div class="row" style="margin-top:6px">
-  <p id="progressText" class="muted" style="margin:0">0%</p>
-  <p id="clockText" class="muted" style="margin:0;text-align:right">នាទីដើរ: 00:00 / 00:00</p>
-</div>
-<div class="grid">
-<button class="primary" id="startBtn">▶ ចាប់ផ្ដើមបកប្រែ</button>
-<button id="pauseBtn">⏸ ផ្អាកការពិនិត្យ</button>
-</div>
-<button id="stopBtn" class="danger">⏹ បញ្ឈប់ការពិនិត្យ</button>
-</section>
-
-<section class="card hidden" id="result">
-<h3>⑧ វីដេអូខ្មែររួចរាល់</h3>
-<video id="resultVideo" controls playsinline style="width:100%;border-radius:10px"></video>
-<a id="downloadLink" download="BongSao-Khmer.mp4">
-<button class="primary">📥 ទាញយកវីដេអូ MP4</button>
-</a>
-</section>
-
 </div>
 
 <script>
-"use strict";
 const $ = id => document.getElementById(id);
+const video = $("video");
+const previewBox = $("previewBox");
+const blurBox = $("blurBox");
+const titleBox = $("titleBox");
+const logoBox = $("logoBox");
+const subOverlay = $("subOverlay");
 
-const STORAGE_KEYS = "bongsao_api_keys_v3";
-let videoFile=null,videoURL=null,logoFile=null,voiceSampleFile=null,voiceSampleURL=null;
-let mediaRecorder=null,recChunks=[];
-let jobTimer=null,jobId=null,paused=false,cancelled=false;
-let keyPool=[],currentKeyIndex=0,exhaustedKeys=new Set(),keysHidden=false;
-let srtCues=[],completedChunks=new Set(),elapsedSec=0,clockTimer=null;
+let selectedFile = null;
+let srtCues = [];
+let mediaRecorder = null;
+let recChunks = [];
+let coverBlob = null;
+let running = false, paused = false, stopReq = false;
+let wakeLock = null, timerId = null, startTime = 0;
 
-const boxState = {
-  blur: { x:7, y:70, w:86, h:10 },
-  title: { x:3, y:3, w:94, h:10 },
-  logo: { x:74, y:3, w:22, h:12 }
-};
-
-const video=$("videoPreview"), previewBox=$("previewBox");
-const blurEl=$("blurPreview"), titleEl=$("titlePreview"), logoEl=$("logoPreview");
-
-const status = m => $("status").textContent=m;
-const backend = () => $("backendUrl").value.trim().replace(/\/+$/,"");
-const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
-const fmtTime = s => {
-  const sec=Math.max(0,Math.floor(s||0));
-  const h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), r=sec%60;
-  return (h?String(h).padStart(2,"0")+":":"")+String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");
-};
-
-/* API KEY VAULT (5-6 KEYS + AUTO ROTATE) */
-const parseKeys = raw => raw.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean).slice(0,8);
-function loadKeys(){
-  try{
-    const saved=JSON.parse(localStorage.getItem(STORAGE_KEYS)||"[]");
-    if(Array.isArray(saved)&&saved.length){ keyPool=saved; $("apiKeysInput").value=saved.join("\n"); }
-  }catch(e){}
-  renderKeyPool();
-}
-function saveKeys(){
-  keyPool=parseKeys($("apiKeysInput").value);
-  currentKeyIndex=0; exhaustedKeys.clear();
-  localStorage.setItem(STORAGE_KEYS,JSON.stringify(keyPool));
-  renderKeyPool();
-  status(keyPool.length?`បានរក្សាទុក ${keyPool.length} API Keys`:"បានសម្អាត API Keys");
-}
-function rotateToNextKey(reason=""){
-  if(!keyPool.length)return null;
-  exhaustedKeys.add(currentKeyIndex);
-  if(exhaustedKeys.size>=keyPool.length)exhaustedKeys.clear();
-  for(let i=1;i<=keyPool.length;i++){
-    const idx=(currentKeyIndex+i)%keyPool.length;
-    if(!exhaustedKeys.has(idx)){ currentKeyIndex=idx; break; }
-  }
-  renderKeyPool();
-  if(reason)status(`Key អស់កូតា (${reason}) → ចូល Key #${currentKeyIndex+1} ដោយស្វ័យប្រវត្តិ`);
-  return keyPool[currentKeyIndex];
-}
-function renderKeyPool(){
-  const el=$("keyPoolStatus");
-  if(!keyPool.length){ el.textContent="មិនទាន់មាន API Keys (បញ្ចូល ៥–៦ ឃីដើម្បីប្ដូរស្វ័យប្រវត្តិ)"; return; }
-  el.innerHTML=`សរុប ${keyPool.length} Keys • កំពុងប្រើ Key #${currentKeyIndex+1}<br>`+
-    keyPool.map((k,i)=>{
-      const cls=i===currentKeyIndex?"badge active":exhaustedKeys.has(i)?"badge exhausted":"badge";
-      const mask=keysHidden?"••••":(k.length>8?k.slice(0,4)+"..."+k.slice(-4):k);
-      return `<span class="${cls}">#${i+1} ${mask}</span>`;
-    }).join("");
-}
-$("toggleKeyVaultBtn").onclick=()=>{
-  keysHidden=!keysHidden;
-  $("keyVaultWrap").classList.toggle("hidden",keysHidden);
-  $("apiKeysInput").style.color=keysHidden?"transparent":"white";
-  $("apiKeysInput").style.textShadow=keysHidden?"0 0 8px #9caec4":"none";
-  $("toggleKeyVaultBtn").textContent=keysHidden?"👁 បង្ហាញ API Keys":"🙈 លាក់ / បង្ហាញ API Keys";
-  renderKeyPool();
-};
-$("saveKeysBtn").onclick=saveKeys;
-$("rotateKeyBtn").onclick=()=>{ if(keyPool.length)rotateToNextKey("ប្ដូរដោយដៃ"); };
-$("resetKeysBtn").onclick=()=>{ exhaustedKeys.clear(); currentKeyIndex=0; renderKeyPool(); };
-
-async function fetchWithKeyRotation(url,options={},maxAttempts=null){
-  const attempts=maxAttempts||Math.max(1,keyPool.length||1);
-  let lastErr=null;
-  for(let i=0;i<attempts;i++){
-    const activeKey=keyPool[currentKeyIndex]||"";
-    const headers=new Headers(options.headers||{});
-    if(activeKey){ headers.set("X-API-Key",activeKey); headers.set("X-API-Keys",keyPool.join(",")); }
-    try{
-      const res=await fetch(url,{...options,headers});
-      const raw=await res.text();
-      let data;
-      try{ data=raw?JSON.parse(raw):{}; }
-      catch(e){ throw Error("Backend ផ្ញើ HTML ជំនួស JSON (HTTP "+res.status+")។"); }
-      const msg=(data.error||data.message||"").toLowerCase();
-      const quotaHit=res.status===429||res.status===402||res.status===403||
-        msg.includes("quota")||msg.includes("limit")||msg.includes("exhausted")||msg.includes("rate");
-      if(quotaHit && keyPool.length>1){ lastErr=Error(data.error||data.message||"HTTP "+res.status); rotateToNextKey(`HTTP ${res.status}`); continue; }
-      if(!res.ok) throw Error(data.error||data.message||"HTTP "+res.status);
-      return data;
-    }catch(e){
-      lastErr=e;
-      if(i<attempts-1 && keyPool.length>1){ rotateToNextKey(e.message); continue; }
-      throw e;
-    }
-  }
-  throw lastErr||Error("បរាជ័យ");
+/* ========== 1. VIDEO & AUDIO ========== */
+function ensureAudioOn() {
+  video.muted = false;
+  const v = Number($("volRange").value || 100) / 100;
+  video.volume = v;
+  $("muteBtn").textContent = video.muted ? "🔇 សំឡេងដើម: បិទ" : "🔊 សំឡេងដើម: បើក";
 }
 
-/* VOICE COVER RECORDING & SAMPLE */
-$("coverBlend").addEventListener("input",()=>{ $("coverBlendLabel").textContent=$("coverBlend").value+"%"; });
-$("voiceSampleFile").addEventListener("change",e=>{
-  const f=e.target.files[0]; if(!f)return;
-  if(voiceSampleURL)URL.revokeObjectURL(voiceSampleURL);
-  voiceSampleFile=f; voiceSampleURL=URL.createObjectURL(f);
-  $("voiceSampleInfo").textContent=`បានជ្រើស File Cover: ${f.name} (${(f.size/1024).toFixed(0)} KB)`;
-  $("playSampleBtn").disabled=false;
+$("videoFile").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  selectedFile = f;
+  video.src = URL.createObjectURL(f);
+  video.load();
+  ensureAudioOn();
+  $("jobStatus").textContent = "បានជ្រើសរើសវីដេអូ៖ " + f.name;
 });
-$("recVoiceBtn").onclick=async()=>{
-  try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    recChunks=[];
-    mediaRecorder=new MediaRecorder(stream);
-    mediaRecorder.ondataavailable=e=>{ if(e.data.size)recChunks.push(e.data); };
-    mediaRecorder.onstop=()=>{
-      stream.getTracks().forEach(t=>t.stop());
-      const blob=new Blob(recChunks,{type:mediaRecorder.mimeType||"audio/webm"});
-      if(voiceSampleURL)URL.revokeObjectURL(voiceSampleURL);
-      voiceSampleFile=new File([blob],"human-cover-sample.webm",{type:blob.type});
-      voiceSampleURL=URL.createObjectURL(blob);
-      $("voiceSampleInfo").textContent=`បានថតសំឡេង Cover មនុស្សពិត (${(blob.size/1024).toFixed(0)} KB)`;
-      $("playSampleBtn").disabled=false;
+
+video.addEventListener("loadedmetadata", () => {
+  const d = video.duration || 0;
+  const m = Math.floor(d / 60), s = Math.floor(d % 60);
+  $("vidInfo").textContent = `${m} នាទី ${s} វិនាទី`;
+  updateChunkInfo();
+  ensureAudioOn();
+});
+
+$("chunkSec").addEventListener("input", updateChunkInfo);
+function updateChunkInfo() {
+  const d = video.duration || 0;
+  const c = Math.max(15, Number($("chunkSec").value || 60));
+  $("chunkInfo").textContent = d ? `${Math.ceil(d / c)} កង់` : "—";
+}
+
+$("backBtn").onclick = () => { video.currentTime = Math.max(0, (video.currentTime || 0) - 1); };
+$("fwdBtn").onclick = () => { video.currentTime = Math.min(video.duration || 0, (video.currentTime || 0) + 1); };
+$("playBtn").onclick = async () => {
+  ensureAudioOn();
+  if (video.paused) {
+    try { await video.play(); } catch (err) { $("jobStatus").textContent = "ចុច Play លើវីដេអូម្ដងដើម្បីបើកសំឡេង"; }
+  } else {
+    video.pause();
+  }
+};
+$("muteBtn").onclick = () => {
+  video.muted = !video.muted;
+  if (!video.muted) video.volume = Math.max(0.1, Number($("volRange").value || 100) / 100);
+  $("muteBtn").textContent = video.muted ? "🔇 សំឡេងដើម: បិទ" : "🔊 សំឡេងដើម: បើក";
+};
+$("volRange").addEventListener("input", e => {
+  $("volVal").textContent = e.target.value;
+  video.volume = Number(e.target.value) / 100;
+  video.muted = (Number(e.target.value) === 0);
+  $("muteBtn").textContent = video.muted ? "🔇 សំឡេងដើម: បិទ" : "🔊 សំឡេងដើម: បើក";
+});
+$("volTestBtn").onclick = () => {
+  $("volRange").value = 100;
+  $("volVal").textContent = "100";
+  video.muted = false;
+  video.volume = 1;
+  $("muteBtn").textContent = "🔊 សំឡេងដើម: បើក";
+  if (video.src) video.play().catch(()=>{});
+};
+
+/* ========== 2. COVER RECORDING & TTS ========== */
+$("coverMix").addEventListener("input", e => $("coverMixVal").textContent = e.target.value);
+$("coverFile").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  coverBlob = f;
+  $("coverPreview").src = URL.createObjectURL(f);
+  $("coverPreview").classList.remove("hidden");
+  $("recStatus").textContent = "បានជ្រើស File Cover៖ " + f.name;
+});
+
+$("recBtn").onclick = async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recChunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      coverBlob = new Blob(recChunks, { type: "audio/webm" });
+      $("coverPreview").src = URL.createObjectURL(coverBlob);
+      $("coverPreview").classList.remove("hidden");
+      $("recStatus").textContent = "ថតសំឡេង Cover រួចរាល់!";
+      stream.getTracks().forEach(t => t.stop());
     };
     mediaRecorder.start();
-    $("recVoiceBtn").disabled=true; $("stopRecBtn").disabled=false;
-    status("កំពុងថតសំឡេងមនុស្សពិតសម្រាប់ Cover...");
-  }catch(e){ status("មិនអាចបើក Microphone បាន៖ "+e.message); }
-};
-$("stopRecBtn").onclick=()=>{
-  if(mediaRecorder && mediaRecorder.state!=="inactive")mediaRecorder.stop();
-  $("recVoiceBtn").disabled=false; $("stopRecBtn").disabled=true;
-};
-$("playSampleBtn").onclick=()=>{
-  if(!voiceSampleURL)return;
-  const a=new Audio(voiceSampleURL); a.play();
-};
-
-/* MEDIA & CHUNKS */
-$("videoFile").addEventListener("change",e=>{
-  const file=e.target.files[0]; if(!file)return;
-  if(videoURL)URL.revokeObjectURL(videoURL);
-  videoFile=file; videoURL=URL.createObjectURL(file); video.src=videoURL;
-  $("videoInfo").textContent=file.name+" • "+(file.size/1048576).toFixed(1)+" MB";
-    $("videoInfo").textContent=file.name+" • "+(file.size/1048576).toFixed(1)+" MB";
-  completedChunks.clear();
-  video.onloadedmetadata=()=>{ updateChunks(); updateClock(); status("បានផ្ទុកវីដេអូរួចរាល់"); };
-});
-$("logoFile").addEventListener("change",e=>{
-  const f=e.target.files[0]; if(!f)return;
-  logoFile=f; $("logoImg").src=URL.createObjectURL(f); updateOverlays();
-});
-$("playBtn").onclick=()=>video.paused?video.play():video.pause();
-$("backBtn").onclick=()=>video.currentTime=Math.max(0,video.currentTime-1);
-$("forwardBtn").onclick=()=>video.currentTime=Math.min(video.duration||0,video.currentTime+1);
-video.addEventListener("play",()=>{ previewBox.classList.add("playing"); startClock(); });
-video.addEventListener("pause",()=>{ previewBox.classList.remove("playing"); stopClock(); });
-
-function startClock(){ stopClock(); clockTimer=setInterval(()=>{ elapsedSec++; updateClock(); },1000); }
-function stopClock(){ clearInterval(clockTimer); }
-function updateClock(){ $("clockText").textContent=`នាទីដើរ: ${fmtTime(elapsedSec)} / ${fmtTime(video.duration||0)}`; }
-
-function updateChunks(){
-  if(!Number.isFinite(video.duration))return;
-  const size=Number($("chunkSize").value), total=Math.ceil(video.duration/size);
-  const list=$("chunkList"); list.innerHTML="";
-  for(let i=0;i<total;i++){
-    const start=i*size, b=document.createElement("button");
-    b.className="chunk"+(completedChunks.has(i)?" done":"");
-    b.textContent=`កង់ ${i+1} (${fmtTime(start)})`;
-    b.onclick=()=>{ video.currentTime=start; list.querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active"); };
-    list.appendChild(b);
+    $("recBtn").classList.add("hidden");
+    $("stopRecBtn").classList.remove("hidden");
+    $("recStatus").textContent = "🔴 កំពុងថតសំឡេង...";
+  } catch (err) {
+    $("recStatus").textContent = "មិនអាចបើកម៉ៃក្រូហ្វូនបានទេ: " + err.message;
   }
-  $("chunkSummary").textContent=`សរុប ${total} កង់ • រយៈពេលវីដេអូ ${fmtTime(video.duration)}`;
-}
-$("chunkSize").onchange=updateChunks;
-
-/* OVERLAYS: DRAG + RESIZE + BLUR + LOGO + TICKER */
-function syncBlurControls(){
-  const b=boxState.blur;
-  $("blurX").value=Math.round(b.x); $("blurY").value=Math.round(b.y);
-  $("blurW").value=Math.round(b.w); $("blurH").value=Math.round(b.h);
-  $("xLabel").textContent=Math.round(b.x)+"%"; $("yLabel").textContent=Math.round(b.y)+"%";
-  $("wLabel").textContent=Math.round(b.w)+"%"; $("hLabel").textContent=Math.round(b.h)+"%";
-}
-function updateOverlays(){
-  const mode=$("blurMode").value, eraseInner=$("eraseInnerText").checked;
-  const b=boxState.blur, t=boxState.title, l=boxState.logo;
-  blurEl.style.left=b.x+"%"; blurEl.style.top=b.y+"%"; blurEl.style.width=b.w+"%"; blurEl.style.height=b.h+"%";
-  blurEl.classList.toggle("solid",mode==="solid");
-  blurEl.classList.toggle("erase-inner",eraseInner||mode==="mask_khmer");
-  titleEl.style.left=t.x+"%"; titleEl.style.top=t.y+"%"; titleEl.style.width=t.w+"%"; titleEl.style.height=t.h+"%";
-  titleEl.style.textAlign=$("titlePosition").value;
-  $("titleText").textContent=$("videoTitle").value;
-  const showLogo=$("logoEnable").checked && Boolean(logoFile);
-  logoEl.classList.toggle("hidden",!showLogo);
-  logoEl.style.left=l.x+"%"; logoEl.style.top=l.y+"%"; logoEl.style.width=l.w+"%"; logoEl.style.height=l.h+"%";
-  const showTicker=$("tickerEnable").checked;
-  $("tickerBar").classList.toggle("hidden",!showTicker);
-  const customTicker=$("tickerTextInput").value.trim();
-  $("tickerText").textContent=customTicker||$("videoTitle").value.trim()||$("khmerOverlayText").textContent||"BONGSAO 9:16 PRO • ភាសាខ្មែរ";
-  syncBlurControls();
-}
-["blurX","blurY","blurW","blurH"].forEach(id=>$(id).addEventListener("input",()=>{
-  boxState.blur.x=Number($("blurX").value); boxState.blur.y=Number($("blurY").value);
-  boxState.blur.w=clamp(Number($("blurW").value),15,100-boxState.blur.x);
-  boxState.blur.h=clamp(Number($("blurH").value),4,100-boxState.blur.y);
-  updateOverlays();
-}));
-["blurMode","eraseInnerText","videoTitle","titlePosition","autoKhmerSubtitle","tickerEnable","tickerTextInput","logoEnable"].forEach(id=>{
-  $(id).addEventListener("input",updateOverlays); $(id).addEventListener("change",updateOverlays);
-});
-$("resetBoxBtn").onclick=()=>{
-  boxState.blur={x:7,y:70,w:86,h:10}; boxState.title={x:3,y:3,w:94,h:10}; boxState.logo={x:74,y:3,w:22,h:12};
-  updateOverlays();
+};
+$("stopRecBtn").onclick = () => {
+  if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+  $("recBtn").classList.remove("hidden");
+  $("stopRecBtn").classList.add("hidden");
+};
+$("testTtsBtn").onclick = () => {
+  const msg = new SpeechSynthesisUtterance($("videoTitle").value || "សួស្តី បងសៅ ប្រាំបួនដប់ប្រាំមួយ ប្រូ");
+  msg.lang = "km-KH";
+  speechSynthesis.cancel();
+  speechSynthesis.speak(msg);
 };
 
-let dragCtx=null;
-previewBox.addEventListener("pointerdown",e=>{
-  const handle=e.target.closest(".resize-handle");
-  const box=e.target.closest(".overlay-box");
-  if(!box)return;
-  const key=box.id==="titlePreview"?"title":box.id==="logoPreview"?"logo":"blur";
-  const rect=previewBox.getBoundingClientRect();
-  dragCtx={key,mode:handle?"resize":"move",startX:e.clientX,startY:e.clientY,rectW:rect.width,rectH:rect.height,orig:{...boxState[key]}};
-  previewBox.setPointerCapture(e.pointerId);
-  e.preventDefault(); e.stopPropagation();
+/* ========== 3. TITLE, LOGO & SRT ========== */
+$("videoTitle").addEventListener("input", e => $("titleText").textContent = e.target.value || "ចំណងជើងរឿង");
+$("logoFile").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  $("logoImg").src = URL.createObjectURL(f);
+  logoBox.style.display = "block";
 });
-previewBox.addEventListener("pointermove",e=>{
-  if(!dragCtx)return;
-  const dx=((e.clientX-dragCtx.startX)/dragCtx.rectW)*100;
-  const dy=((e.clientY-dragCtx.startY)/dragCtx.rectH)*100;
-  const target=boxState[dragCtx.key];
-  if(dragCtx.mode==="move"){ target.x=clamp(dragCtx.orig.x+dx,0,100-target.w); target.y=clamp(dragCtx.orig.y+dy,0,100-target.h); }
-  else{ target.w=clamp(dragCtx.orig.w+dx,12,100-target.x); target.h=clamp(dragCtx.orig.h+dy,4,100-target.y); }
-  updateOverlays();
-});
-["pointerup","pointercancel"].forEach(ev=>previewBox.addEventListener(ev,()=>{dragCtx=null;}));
 
-function snapBlurToCharacters(){
-  if(!video.videoWidth||!video.videoHeight){ $("snapInfo").textContent="សូមផ្ទុកវីដេអូជាមុន។"; return; }
-  const c=document.createElement("canvas"); c.width=180; c.height=320;
-  const ctx=c.getContext("2d"); ctx.drawImage(video,0,0,c.width,c.height);
-  const data=ctx.getImageData(0,0,c.width,c.height).data, b=boxState.blur;
-  const sMinX=clamp(Math.floor((b.x/100)*c.width)-Math.round(c.width*.08),0,c.width-2);
-  const sMaxX=clamp(Math.ceil(((b.x+b.w)/100)*c.width)+Math.round(c.width*.08),sMinX+2,c.width-1);
-  const sMinY=clamp(Math.floor((b.y/100)*c.height)-Math.round(c.height*.05),0,c.height-2);
-  const sMaxY=clamp(Math.ceil(((b.y+b.h)/100)*c.height)+Math.round(c.height*.05),sMinY+2,c.height-1);
-  let found=false,outMinX=sMaxX,outMaxX=sMinX,outMinY=sMaxY,outMaxY=sMinY;
-  for(let y=sMinY;y<sMaxY;y++)for(let x=sMinX;x<sMaxX;x++){
-    const i=(y*c.width+x)*4, iR=(y*c.width+(x+1))*4;
-    const lum=.299*data[i]+.587*data[i+1]+.114*data[i+2];
-    const lumR=.299*data[iR]+.587*data[iR+1]+.114*data[iR+2];
-    if(lum>180||Math.abs(lum-lumR)>90){ found=true; outMinX=Math.min(outMinX,x); outMaxX=Math.max(outMaxX,x); outMinY=Math.min(outMinY,y); outMaxY=Math.max(outMaxY,y); }
-  }
-  if(found){
-    const nx=clamp(((outMinX-3)/c.width)*100,0,75), ny=clamp(((outMinY-2)/c.height)*100,0,90);
-    const nw=clamp((((outMaxX+3)-outMinX)/c.width)*100,20,100-nx), nh=clamp((((outMaxY+2)-outMinY)/c.height)*100,6,100-ny);
-    boxState.blur={x:nx,y:ny,w:nw,h:nh}; updateOverlays();
-    $("snapInfo").textContent=`ចាប់អក្សរម៉ត់រួច: X=${nx.toFixed(0)}%, Y=${ny.toFixed(0)}%, W=${nw.toFixed(0)}%, H=${nh.toFixed(0)}%`;
-  }
-}
-$("snapNowBtn").onclick=snapBlurToCharacters;
-
-function parseSRT(text){
-  const blocks=text.trim().split(/\r?\n\s*\r?\n/), cues=[];
-  const toSec=t=>{ const m=t.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/); return m?(+m[1])*3600+(+m[2])*60+(+m[3])+(+m[4])/1000:0; };
-  for(const blk of blocks){
-    const lines=blk.split(/\r?\n/), tl=lines.find(l=>l.includes("-->"));
-    if(!tl)continue;
-    const [s,e]=tl.split("-->"), idx=lines.indexOf(tl), txt=lines.slice(idx+1).join(" ").trim();
-    if(txt)cues.push({start:toSec(s),end:toSec(e),text:txt});
+function parseSRT(text) {
+  const blocks = text.replace(/\r/g, "").trim().split(/\n\n+/);
+  const cues = [];
+  for (const b of blocks) {
+    const lines = b.split("\n");
+    const tm = lines.find(l => l.includes("-->"));
+    if (!tm) continue;
+    const [a, c] = tm.split("-->").map(x => toSec(x.trim()));
+    const txt = lines.slice(lines.indexOf(tm) + 1).join("\n").trim();
+    if (!isNaN(a) && !isNaN(c) && txt) cues.push({ start: a, end: c, text: txt });
   }
   return cues;
 }
-function syncKhmerSubtitle(){
-  const autoSub=$("autoKhmerSubtitle").checked, mode=$("blurMode").value, el=$("khmerOverlayText");
-  if(!autoSub && mode!=="mask_khmer"){ el.textContent=""; return; }
-  const t=video.currentTime||0, cue=srtCues.find(c=>t>=c.start && t<=c.end);
-  el.textContent=cue?cue.text:"";
-  if(!$("tickerTextInput").value.trim() && cue)$("tickerText").textContent=cue.text;
+function toSec(t) {
+  const m = t.match(/(\d+):(\d+):(\d+)[,.](\d+)/);
+  if (!m) return NaN;
+  return +m[1]*3600 + +m[2]*60 + +m[3] + +m[4]/1000;
 }
-video.addEventListener("timeupdate",syncKhmerSubtitle);
-$("srtFile").onchange=async e=>{ const f=e.target.files[0]; if(f){ const txt=await f.text(); $("srtText").value=txt; srtCues=parseSRT(txt); syncKhmerSubtitle(); } };
-$("srtText").addEventListener("input",()=>{ srtCues=parseSRT($("srtText").value); syncKhmerSubtitle(); });
+function syncSubtitle() {
+  const t = video.currentTime || 0;
+  const hit = srtCues.find(c => t >= c.start && t <= c.end);
+  subOverlay.textContent = hit ? hit.text : "";
+}
+video.addEventListener("timeupdate", syncSubtitle);
 
-$("checkServer").onclick=async()=>{
-  $("serverStatus").textContent="កំពុងពិនិត្យ...";
-  try{ const d=await fetchWithKeyRotation(backend()+"/api/health"); $("serverStatus").textContent="Server ឆ្លើយតប៖ "+JSON.stringify(d); }
-  catch(e){ $("serverStatus").textContent="ភ្ជាប់មិនបាន៖ "+e.message; }
+$("srtFile").addEventListener("change", async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const txt = await f.text();
+  $("srtText").value = txt;
+  srtCues = parseSRT(txt);
+  syncSubtitle();
+});
+$("applySrtBtn").onclick = () => {
+  srtCues = parseSRT($("srtText").value);
+  syncSubtitle();
 };
-function setProgress(val,msg){
-  const n=clamp(Number(val)||0,0,100);
-  $("progress").value=n; $("progressText").textContent=n.toFixed(1)+"%";
-  if(msg)status(msg);
+$("dlSrtBtn").onclick = () => {
+  const blob = new Blob([$("srtText").value || ""], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+    a.download = "bongsaopro_khmer.srt";
+  a.click();
+};
+
+/* ========== 4. DRAG & RESIZE OVERLAYS ========== */
+function updateBlurFromSliders() {
+  const x = +$("bx").value, y = +$("by").value, w = +$("bw").value, h = +$("bh").value;
+  const amt = +$("blurAmt").value;
+  $("bxVal").textContent = x; $("byVal").textContent = y;
+  $("bwVal").textContent = w; $("bhVal").textContent = h;
+  $("blurAmtVal").textContent = amt;
+  blurBox.style.left = x + "%"; blurBox.style.top = y + "%";
+  blurBox.style.width = w + "%"; blurBox.style.height = h + "%";
+  blurBox.style.backdropFilter = `blur(${amt}px)`;
+  blurBox.style.webkitBackdropFilter = `blur(${amt}px)`;
+  blurBox.style.display = $("blurMode").value === "off" ? "none" : "flex";
 }
+["bx","by","bw","bh","blurAmt","blurMode"].forEach(id => $(id).addEventListener("input", updateBlurFromSliders));
+updateBlurFromSliders();
 
-async function runSingleChunkJob(chunkIndex,totalChunks){
-  const size=Number($("chunkSize").value), b=boxState.blur, form=new FormData();
-  form.append("video",videoFile);
-  form.append("chunkIndex",String(chunkIndex)); form.append("totalChunks",String(totalChunks));
-  form.append("chunkStartSec",String(chunkIndex*size)); form.append("chunkSize",String(size));
-  form.append("sourceLanguage",$("sourceLanguage").value); form.append("targetLanguage","Khmer");
-  form.append("voiceEngineMode",$("voiceEngineMode").value); form.append("voice",$("voice").value);
-  form.append("characterAgeGender",$("characterAgeGender").value); form.append("characterMood",$("characterMood").value);
-  form.append("voiceCover",String($("voiceCoverEnable").checked)); form.append("coverBlend",String($("coverBlend").value));
-  form.append("audioMode",$("audioMode").value);
-  form.append("title",$("videoTitle").value); form.append("titlePosition",$("titlePosition").value);
-  form.append("titleX",String(boxState.title.x.toFixed(1))); form.append("titleY",String(boxState.title.y.toFixed(1))); form.append("titleWidth",String(boxState.title.w.toFixed(1)));
-  form.append("blurMode",$("blurMode").value); form.append("eraseInnerText",String($("eraseInnerText").checked));
-  form.append("autoSnapText",String($("autoSnapText").checked)); form.append("autoKhmerSubtitle",String($("autoKhmerSubtitle").checked));
-  form.append("blurX",String(b.x.toFixed(1))); form.append("blurY",String(b.y.toFixed(1))); form.append("blurWidth",String(b.w.toFixed(1))); form.append("blurHeight",String(b.h.toFixed(1)));
-  form.append("logoEnable",String($("logoEnable").checked));
-  form.append("logoX",String(boxState.logo.x.toFixed(1))); form.append("logoY",String(boxState.logo.y.toFixed(1))); form.append("logoWidth",String(boxState.logo.w.toFixed(1))); form.append("logoHeight",String(boxState.logo.h.toFixed(1)));
-  form.append("tickerEnable",String($("tickerEnable").checked)); form.append("tickerText",$("tickerTextInput").value || $("videoTitle").value);
-  form.append("srtText",$("srtText").value);
-  if(logoFile)form.append("logo",logoFile);
-  if(voiceSampleFile)form.append("voiceSample",voiceSampleFile);
-  if(keyPool.length){ form.append("apiKeys",JSON.stringify(keyPool)); form.append("activeApiKey",keyPool[currentKeyIndex]); }
-  const srt=$("srtFile").files[0]; if(srt)form.append("srt",srt);
+$("snapBlurBtn").onclick = () => {
+  $("blurMode").value = "manual";
+  $("bx").value = 8; $("by").value = 78; $("bw").value = 84; $("bh").value = 10; $("blurAmt").value = 14;
+  updateBlurFromSliders();
+};
+$("resetPosBtn").onclick = () => {
+  $("bx").value = 10; $("by").value = 72; $("bw").value = 80; $("bh").value = 12; $("blurAmt").value = 10;
+  titleBox.style.left = "8%"; titleBox.style.top = "4%"; titleBox.style.width = "84%";
+  updateBlurFromSliders();
+};
 
-  const data=await fetchWithKeyRotation(backend()+"/api/video/jobs",{method:"POST",body:form});
-  jobId=data.jobId||data.id;
-  if(!jobId)throw Error("Backend មិនបានផ្ញើ Job ID");
-
-  return new Promise((resolve,reject)=>{
-    const tick=async()=>{
-      if(cancelled)return reject(Error("បានបញ្ឈប់"));
-      if(paused){ jobTimer=setTimeout(tick,1500); return; }
-      try{
-        const d=await fetchWithKeyRotation(backend()+"/api/video/jobs/"+encodeURIComponent(jobId));
-        const overall=((chunkIndex + (Number(d.progress)||0)/100)/totalChunks)*100;
-        setProgress(overall,`កង់ ${chunkIndex+1}/${totalChunks}: ${d.message||d.status||"កំពុងបកប្រែ..."}`);
-        if(d.khmerSrt && !$("srtText").value.trim()){ $("srtText").value=d.khmerSrt; srtCues=parseSRT(d.khmerSrt); }
-        if(d.status==="completed")return resolve(d.downloadUrl||d.outputUrl);
-        if(d.status==="failed")return reject(Error(d.error||d.message||"ការបកប្រែបរាជ័យ"));
-        jobTimer=setTimeout(tick,2500);
-      }catch(e){ reject(e); }
-    };
-    tick();
+function makeDraggable(el) {
+  let mode = null, sx = 0, sy = 0, ox = 0, oy = 0, ow = 0, oh = 0;
+  el.addEventListener("pointerdown", e => {
+    const rect = previewBox.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    mode = e.target.classList.contains("handle") ? "resize" : "drag";
+    sx = e.clientX; sy = e.clientY;
+    ox = r.left - rect.left; oy = r.top - rect.top;
+    ow = r.width; oh = r.height;
+    el.setPointerCapture(e.pointerId);
+    e.stopPropagation();
   });
-}
-
-async function startDub(){
-  if(!videoFile){alert("សូមជ្រើសរើសវីដេអូ!");return;}
-  if(!backend()){alert("សូមបញ្ចូល Backend URL!");return;}
-  if($("autoSnapText").checked)snapBlurToCharacters();
-  clearTimeout(jobTimer); cancelled=false; paused=false; elapsedSec=0; startClock();
-  $("startBtn").disabled=true; $("result").classList.add("hidden");
-  const size=Number($("chunkSize").value);
-  const totalChunks=$("sequentialQueue").checked && Number.isFinite(video.duration)?Math.max(1,Math.ceil(video.duration/size)):1;
-  let lastUrl="";
-  try{
-    for(let i=0;i<totalChunks;i++){
-      if(cancelled)break;
-      video.currentTime=i*size;
-      lastUrl=await runSingleChunkJob(i,totalChunks);
-      completedChunks.add(i); updateChunks();
+  el.addEventListener("pointermove", e => {
+    if (!mode) return;
+    const rect = previewBox.getBoundingClientRect();
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (mode === "drag") {
+      const nx = Math.max(0, Math.min(rect.width - ow, ox + dx));
+      const ny = Math.max(0, Math.min(rect.height - oh, oy + dy));
+      el.style.left = (nx / rect.width * 100) + "%";
+      el.style.top = (ny / rect.height * 100) + "%";
+      el.style.right = "auto";
+      if (el === blurBox) {
+        $("bx").value = Math.round(nx / rect.width * 100);
+        $("by").value = Math.round(ny / rect.height * 100);
+        $("bxVal").textContent = $("bx").value; $("byVal").textContent = $("by").value;
+      }
+    } else {
+      const nw = Math.max(30, Math.min(rect.width - ox, ow + dx));
+      const nh = Math.max(24, Math.min(rect.height - oy, oh + dy));
+      el.style.width = (nw / rect.width * 100) + "%";
+      el.style.height = (nh / rect.height * 100) + "%";
+      if (el === blurBox) {
+        $("bw").value = Math.round(nw / rect.width * 100);
+        $("bh").value = Math.round(nh / rect.height * 100);
+        $("bwVal").textContent = $("bw").value; $("bhVal").textContent = $("bh").value;
+      }
     }
-    if(!lastUrl)throw Error("Backend មិនបានផ្ញើ Download URL");
-    const url=new URL(lastUrl,backend()).href;
-    $("resultVideo").src=url; $("downloadLink").href=url; $("result").classList.remove("hidden");
-    setProgress(100,"បកប្រែគ្រប់កង់បានជោគជ័យ! អាចទាញយក MP4 បាន។");
-  }catch(e){ status("មានបញ្ហា៖ "+e.message); }
-  finally{ stopClock(); $("startBtn").disabled=false; jobId=null; }
+  });
+  el.addEventListener("pointerup", () => { mode = null; });
 }
-$("startBtn").onclick=startDub;
-$("pauseBtn").onclick=()=>{ paused=!paused; status(paused?"បានផ្អាកការពិនិត្យ។":"បន្តការពិនិត្យ..."); };
-$("stopBtn").onclick=()=>{ cancelled=true; paused=false; clearTimeout(jobTimer); stopClock(); jobId=null; status("បានបញ្ឈប់ការពិនិត្យ Job។"); $("startBtn").disabled=false; };
+[blurBox, titleBox, logoBox].forEach(makeDraggable);
 
+/* ========== 5. MULTI API KEY POOL ========== */
+const KEY_SLOTS = 6;
+let keysShowText = false;
+function loadKeys() {
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem("bongsao_keys") || "[]"); } catch {}
+  const list = $("keyList");
+  list.innerHTML = "";
+  for (let i = 0; i < KEY_SLOTS; i++) {
+    const item = saved[i] || { on: true, key: "" };
+    const row = document.createElement("div");
+    row.className = "key-item";
+    row.innerHTML = `<input type="checkbox" id="kon_${i}" ${item.on ? "checked" : ""}>
+      <span class="badge">#${i+1}</span>
+      <input type="${keysShowText ? "text" : "password"}" id="kval_${i}" placeholder="API Key #${i+1}" value="${(item.key || "").replace(/"/g,"")}">`;
+    list.appendChild(row);
+  }
+}
+function getActiveKeys() {
+  const arr = [];
+  for (let i = 0; i < KEY_SLOTS; i++) {
+    const on = $("kon_" + i)?.checked;
+    const key = ($("kval_" + i)?.value || "").trim();
+    if (on && key) arr.push(key);
+  }
+  return arr;
+}
+$("saveKeysBtn").onclick = () => {
+  const data = [];
+  for (let i = 0; i < KEY_SLOTS; i++) {
+    data.push({ on: $("kon_" + i).checked, key: $("kval_" + i).value.trim() });
+  }
+  localStorage.setItem("bongsao_keys", JSON.stringify(data));
+  $("serverStatus").textContent = `បានរក្សាទុក Keys (${getActiveKeys().length} ឃីកំពុងបើក)`;
+};
+$("toggleKeysBtn").onclick = () => $("keysPanel").classList.toggle("hidden");
+$("showPwBtn").onclick = () => {
+  keysShowText = !keysShowText;
+  for (let i = 0; i < KEY_SLOTS; i++) {
+    const el = $("kval_" + i);
+    if (el) el.type = keysShowText ? "text" : "password";
+  }
+};
 loadKeys();
-updateOverlays();
+
+/* ========== 6. BACKEND CHECK & CHUNK RUNNER ========== */
+$("checkServerBtn").onclick = async () => {
+  const url = $("backendUrl").value.trim().replace(/\/+$/, "");
+  $("serverStatus").textContent = "កំពុងពិនិត្យ...";
+  try {
+    const r = await fetch(url + "/health", { method: "GET" });
+    if (r.ok) $("serverStatus").textContent = "✅ Server ដំណើរការល្អ!";
+    else $("serverStatus").textContent = "⚠ Server ឆ្លើយតប HTTP " + r.status;
+  } catch (e) {
+    $("serverStatus").textContent = "❌ មិនអាចភ្ជាប់ Server បានទេ (" + e.message + ")";
+  }
+};
+
+function startTimer() {
+  startTime = Date.now();
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    const s = Math.floor((Date.now() - startTime) / 1000);
+    $("elapsedTxt").textContent = String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+  }, 1000);
+}
+async function keepAwake(on) {
+  try {
+    if (on && "wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
+    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch {}
+}
+
+function buildFallbackChunkSRT(index, size) {
+  const s = index * size, e = s + size;
+  const fmt = t => `${String(Math.floor(t/3600)).padStart(2,"0")}:${String(Math.floor((t%3600)/60)).padStart(2,"0")}:${String(Math.floor(t%60)).padStart(2,"0")},000`;
+  const title = $("videoTitle").value.trim() || `កង់ទី ${index+1}`;
+  return `${index+1}\n${fmt(s)} --> ${fmt(e)}\n${title} (កំពុងបកប្រែ)\n`;
+}
+
+$("startBtn").onclick = async () => {
+  if (!selectedFile) { $("jobStatus").textContent = "⚠ សូមជ្រើសរើសវីដេអូជាមុន!"; return; }
+  if (running) return;
+  running = true; paused = false; stopReq = false;
+  $("resultBox").classList.add("hidden");
+  startTimer(); await keepAwake(true);
+
+  const url = $("backendUrl").value.trim().replace(/\/+$/, "");
+  const chunkSec = Math.max(15, Number($("chunkSec").value || 60));
+  const totalChunks = Math.max(1, Math.ceil((video.duration || chunkSec) / chunkSec));
+  const activeKeys = getActiveKeys();
+  let keyIdx = 0;
+
+  try {
+    for (let i = 0; i < totalChunks; i++) {
+      if (stopReq) break;
+      while (paused && !stopReq) await new Promise(r => setTimeout(r, 400));
+      $("chunkBadge").textContent = `កង់ ${i+1}/${totalChunks}`;
+      $("jobStatus").textContent = `កំពុងបញ្ជូនកង់ទី ${i+1}/${totalChunks} ទៅ Backend...`;
+
+      const fd = new FormData();
+      fd.append("video", selectedFile);
+      if (coverBlob) fd.append("
+      fd.append("srcLang", $("srcLang").value);
+      fd.append("dstLang", $("dstLang").value);
+      fd.append("voice", $("voiceName").value);
+      fd.append("audioMode", $("audioMode").value);
+      fd.append("coverMix", $("coverMix").value);
+      fd.append("chunkIndex", String(i));
+      fd.append("chunkSize", String(chunkSec));
+      fd.append("blur", JSON.stringify({
+        mode: $("blurMode").value,
+        x: +$("bx").value, y: +$("by").value, w: +$("bw").value, h: +$("bh").value, amt: +$("blurAmt").value
+      }));
+      fd.append("title", $("videoTitle").value);
+      fd.append("srt", $("srtText").value);
+      if (activeKeys.length) fd.append("apiKey", activeKeys[keyIdx % activeKeys.length]);
+
+      const resp = await fetch(url + "/api/video/jobs", { method: "POST", body: fd });
+      if (resp.status === 429 && activeKeys.length > 1) {
+        keyIdx++;
+        $("jobStatus").textContent = `Key អស់កូតា → ប្ដូរទៅ Key #${(keyIdx % activeKeys.length) + 1}`;
+        i--; continue;
+      }
+      if (!resp.ok) throw new Error("Backend Error HTTP " + resp.status);
+      const data = await resp.json();
+
+      const autoSrt = data.khmerSrt || data.srt || buildFallbackChunkSRT(i, chunkSec);
+      if (autoSrt) {
+        $("srtText").value = autoSrt;
+        srtCues = parseSRT(autoSrt);
+        syncSubtitle();
+      }
+      const pct = Math.round(((i + 1) / totalChunks) * 100);
+      $("progBar").style.width = pct + "%";
+      $("progPct").textContent = pct + "%";
+
+      if (data.downloadUrl) {
+        $("downloadLink").href = data.downloadUrl;
+        $("resultBox").classList.remove("hidden");
+      }
+    }
+    $("jobStatus").textContent = stopReq ? "បានបញ្ឈប់ការបកប្រែ។" : "✅ បកប្រែរួចរាល់!";
+  } catch (err) {
+    $("jobStatus").textContent = "❌ បញ្ហា៖ " + err.message;
+  } finally {
+    running = false; clearInterval(timerId); await keepAwake(false);
+  }
+};
+$("pauseBtn").onclick = () => { paused = !paused; $("pauseBtn").textContent = paused ? "▶ បន្ត" : "⏸ ផ្អាក"; };
+$("stopBtn").onclick = () => { stopReq = true; paused = false; };
 </script>
 </body>
 </html>
